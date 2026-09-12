@@ -1,0 +1,129 @@
+<!doctype html>
+<!-- Made with lite.computer — https://lite.computer -->
+<html lang="en"><head><meta charset="utf-8"><title>AI Daily Digest — Issue 1</title>
+<style>
+/* lite.computer · gold preset */
+:root{--bg:#0F0F10;--srf:#1C1C1F;--ink:#ECEAE4;--mut:#8E8B83;--faint:#6E6B64;--bd:rgba(255,255,255,.09);--bd2:rgba(255,255,255,.14);--gold:#C79A4E;--gold-ink:#E6C079;--gold-bg:rgba(199,154,78,.18)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding:64px 48px;max-width:820px;margin:0 auto}
+.ey{font-family:ui-monospace,monospace;font-size:.71rem;text-transform:uppercase;letter-spacing:.14em;color:var(--mut);margin-bottom:20px}
+h1{font-family:"Instrument Serif",Georgia,serif;font-size:2.2rem;font-weight:400;letter-spacing:-.02em;line-height:1.08;margin-bottom:8px}
+.subtitle{color:var(--mut);font-size:.88rem;margin-bottom:24px}
+h2{font-size:.9rem;font-weight:600;margin:40px 0 12px;color:var(--gold-ink);letter-spacing:.04em;text-transform:uppercase}
+p{color:var(--mut);margin-bottom:12px;font-size:.91rem;line-height:1.65}
+a{color:var(--gold);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .12s}
+a:hover{border-bottom-color:var(--gold)}
+/* template banner */
+.template-banner{background:rgba(199,154,78,.1);border:1px solid rgba(199,154,78,.3);border-radius:8px;padding:14px 18px;margin-bottom:36px;display:flex;gap:12px;align-items:flex-start}
+.template-icon{color:var(--gold);font-size:1rem;flex-shrink:0;padding-top:1px}
+.template-text{font-size:.84rem;color:var(--gold-ink);line-height:1.55}
+.template-text b{color:var(--gold-ink)}
+/* stories */
+.stories{list-style:none}
+.stories li{padding:20px 0;border-bottom:1px solid var(--bd)}
+.stories li:last-child{border-bottom:none}
+.story-source{font-family:ui-monospace,monospace;font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);margin-bottom:4px}
+.story-title{font-size:.98rem;font-weight:600;color:var(--ink);margin-bottom:6px}
+.story-body{font-size:.87rem;color:var(--mut);line-height:1.6;max-width:640px}
+.story-tag{display:inline-block;font-family:ui-monospace,monospace;font-size:.62rem;padding:1px 7px;border-radius:99px;background:var(--srf);border:1px solid var(--bd);color:var(--faint);text-transform:uppercase;letter-spacing:.07em;margin-top:8px}
+/* sources */
+.sources{list-style:none;border-top:1px solid var(--bd)}
+.sources li{padding:10px 0;border-bottom:1px solid var(--bd);font-size:.86rem;color:var(--mut);display:flex;gap:10px;align-items:baseline}
+.sources li:last-child{border-bottom:none}
+.src-dot{color:var(--gold);font-size:.7rem;flex-shrink:0}
+/* prompt block */
+.prompt-wrap{background:var(--srf);border:1px solid var(--bd);border-radius:10px;padding:20px 22px;margin:10px 0}
+.prompt-wrap p{margin:0 0 10px;font-size:.86rem}
+.prompt-wrap p:last-child{margin:0}
+.prompt-block{background:#0A0A0B;border:1px solid var(--bd2);border-radius:8px;padding:14px 16px;margin:12px 0;font-family:ui-monospace,monospace;font-size:.76rem;color:#9A9690;line-height:1.75;white-space:pre-wrap}
+b{color:var(--ink)}
+.nav{margin-top:48px;padding-top:16px;border-top:1px solid var(--bd);font-size:.83rem;color:var(--mut)}
+.nav a{margin-right:16px}
+</style>
+</head>
+<body>
+
+<div class="ey">news · AI daily digest · issue 1 · seeded template</div>
+<h1>AI Daily Digest.</h1>
+<p class="subtitle">A curated look at what's moving in AI — research, releases, and things worth reading.</p>
+
+<div class="template-banner">
+  <span class="template-icon">◆</span>
+  <div class="template-text"><b>This is a starter template.</b> The stories below are example content seeded when you installed lite.computer. Your agent updates this file with real stories from the sources listed at the bottom. See "How to update this" to wire it to your own sources and schedule.</div>
+</div>
+
+<h2>Today's stories</h2>
+<ul class="stories">
+  <li>
+    <div class="story-source">Anthropic Blog</div>
+    <div class="story-title">Claude gains extended context and improved tool use in latest update</div>
+    <div class="story-body">Anthropic released a model update improving performance on long-document tasks and agentic tool use. The update focuses on instruction-following in multi-step tasks — directly relevant to anyone building agent pipelines that produce and navigate files.</div>
+    <span class="story-tag">Models</span>
+  </li>
+  <li>
+    <div class="story-source">OpenAI Blog</div>
+    <div class="story-title">Codex now supports multi-file edits with persistent context across sessions</div>
+    <div class="story-body">OpenAI's Codex model received an update enabling coherent edits across multiple files in a session. For knowledge-base workflows — where an agent updates one file and needs to propagate changes to linked pages — this is a meaningful capability improvement.</div>
+    <span class="story-tag">Developer tools</span>
+  </li>
+  <li>
+    <div class="story-source">Google DeepMind</div>
+    <div class="story-title">Gemini 2.5 Pro tops long-context benchmarks on document retrieval tasks</div>
+    <div class="story-body">DeepMind published benchmark results showing Gemini 2.5 Pro outperforming competing models on tasks requiring retrieval and synthesis across 100K+ token contexts. For Showspace navigation and cross-document reasoning, long-context performance is the key metric to watch.</div>
+    <span class="story-tag">Research</span>
+  </li>
+  <li>
+    <div class="story-source">Hacker News · #1</div>
+    <div class="story-title">"I replaced my note-taking app with a folder of HTML files my AI writes"</div>
+    <div class="story-body">A top HN thread this week: a developer describes switching from Notion to a folder of agent-generated HTML, with 400+ comments discussing the trade-offs. Recurring theme: the permanent, portable artifact beats the ephemeral chat session. (This use case is exactly what lite.computer was built for.)</div>
+    <span class="story-tag">Community</span>
+  </li>
+  <li>
+    <div class="story-source">Arxiv · cs.AI</div>
+    <div class="story-title">Agentic workflows produce higher-quality outputs when given persistent file access</div>
+    <div class="story-body">A paper from a university research group finds that agents allowed to read and rewrite their own prior outputs — rather than regenerating from scratch — produce more coherent, less contradictory results over multi-session tasks. The implication: file-based memory isn't just convenient, it's architecturally better.</div>
+    <span class="story-tag">Research</span>
+  </li>
+</ul>
+
+<h2>Sources this digest watches</h2>
+<ul class="sources">
+  <li><span class="src-dot">◆</span><span><a href="#">Anthropic Blog</a> — Model announcements, safety research, and product updates</span></li>
+  <li><span class="src-dot">◆</span><span><a href="#">OpenAI Blog</a> — GPT and Codex releases, API updates</span></li>
+  <li><span class="src-dot">◆</span><span><a href="#">Google DeepMind</a> — Gemini updates, research papers</span></li>
+  <li><span class="src-dot">◆</span><span><a href="#">Hacker News · AI</a> — Community discussion, top AI threads</span></li>
+  <li><span class="src-dot">◆</span><span><a href="#">Arxiv · cs.AI</a> — Pre-print research, filtered for applied relevance</span></li>
+</ul>
+
+<h2>How to update this</h2>
+<div class="prompt-wrap">
+  <p>Tell your AI agent to refresh this file on whatever schedule you want — daily, weekly, or on demand. Paste this prompt to get started:</p>
+  <div class="prompt-block">You are maintaining my AI news digest at news/ai-daily.html in my lite.computer Showspace.
+
+Check the following sources for new posts from the past [7 days]:
+- https://www.anthropic.com/news
+- https://openai.com/news
+- https://deepmind.google/discover/blog/
+- https://news.ycombinator.com (filter for AI topics, top 5)
+- https://arxiv.org/list/cs.AI/recent (filter for applied/agentic topics)
+
+Select the 4–6 most relevant stories. For each, write:
+- Source name
+- Story title (your own words, not a headline copy)
+- 2–3 sentence summary focused on why it matters for AI-powered workflows
+
+Rewrite news/ai-daily.html with today's stories. Keep the existing HTML structure and CSS.
+Update the date in the eyebrow line to today's date.</div>
+  <p>You can change the sources, adjust the number of stories, or focus the filter (e.g. "only include stories relevant to agentic file workflows"). The prompt is yours — customize it.</p>
+</div>
+
+<h2>Make it yours</h2>
+<p>This template watches AI news. You can adapt it to follow anything: industry news, competitor releases, research papers in your field, market updates. Change the sources in the prompt and your agent does the rest. See <a href="../setup/your-space.html">Setup: Build your own Showspace</a> for more patterns like this.</p>
+
+<div class="nav">
+  ← <a href="../lite.html">Showspace home</a>
+  <a href="../setup/your-space.html">Build your own</a>
+  <a href="../blog/index.html">Blog</a>
+  <a href="../use-cases.html">What you can build</a>
+</div>
+</body></html>

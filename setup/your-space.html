@@ -1,0 +1,194 @@
+<!doctype html>
+<!-- Made with lite.computer — https://lite.computer -->
+<html lang="en"><head><meta charset="utf-8"><title>Build Your Own Showspace — lite.computer</title>
+<style>
+/* lite.computer · gold preset */
+:root{--bg:#0F0F10;--srf:#1C1C1F;--ink:#ECEAE4;--mut:#8E8B83;--faint:#6E6B64;--bd:rgba(255,255,255,.09);--bd2:rgba(255,255,255,.14);--gold:#C79A4E;--gold-ink:#E6C079;--gold-bg:rgba(199,154,78,.18)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding:64px 48px;max-width:820px;margin:0 auto}
+.ey{font-family:ui-monospace,monospace;font-size:.71rem;text-transform:uppercase;letter-spacing:.14em;color:var(--mut);margin-bottom:20px}
+h1{font-family:"Instrument Serif",Georgia,serif;font-size:2.2rem;font-weight:400;letter-spacing:-.02em;line-height:1.08;margin-bottom:14px}
+h2{font-size:.9rem;font-weight:600;margin:48px 0 14px;color:var(--gold-ink);letter-spacing:.04em;text-transform:uppercase}
+h3{font-size:.88rem;font-weight:600;color:var(--ink);margin-bottom:6px}
+p{color:var(--mut);margin-bottom:12px;font-size:.91rem;line-height:1.65}
+a{color:var(--gold);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .12s}
+a:hover{border-bottom-color:var(--gold)}
+.lede{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:1.1rem;color:var(--ink);opacity:.82;margin-bottom:36px;line-height:1.5;max-width:580px}
+/* step cards */
+.step-card{background:var(--srf);border:1px solid var(--bd);border-radius:10px;padding:22px 24px;margin:12px 0}
+.step-num{font-family:ui-monospace,monospace;font-size:.65rem;text-transform:uppercase;letter-spacing:.11em;color:var(--gold);margin-bottom:8px}
+.step-title{font-size:.94rem;font-weight:600;color:var(--ink);margin-bottom:8px}
+.step-body{font-size:.87rem;color:var(--mut);line-height:1.6}
+/* prompt blocks */
+.prompt-block{background:#0A0A0B;border:1px solid var(--bd2);border-radius:8px;padding:14px 18px;margin:14px 0;font-family:ui-monospace,monospace;font-size:.76rem;color:#9A9690;line-height:1.75;white-space:pre-wrap}
+.prompt-label{font-family:ui-monospace,monospace;font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin-bottom:6px}
+/* divider */
+.section-divider{border:none;border-top:1px solid var(--bd);margin:56px 0 0}
+/* example link */
+.example-link{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:var(--gold);margin-top:10px}
+b{color:var(--ink)}
+code{font-family:ui-monospace,monospace;font-size:.82em;color:#cbb27e;background:#161616;padding:1px 5px;border-radius:3px}
+.nav{margin-top:52px;padding-top:16px;border-top:1px solid var(--bd);font-size:.83rem;color:var(--mut)}
+.nav a{margin-right:16px}
+</style>
+</head>
+<body>
+
+<div class="ey">setup · build your own space</div>
+<h1>Your Showspace,<br>your way.</h1>
+<p class="lede">Copy a prompt. Run it with your agent. You have a live dashboard, a personal blog, or a news digest — in one file, in your folder.</p>
+
+<p>Everything in lite.computer is a file your agent writes. The pages that shipped with your app are templates — starting points you can keep, delete, or replace entirely. This guide shows you how to build the three most common patterns from scratch.</p>
+
+<hr class="section-divider">
+
+<h2>Pattern 1 — Live dashboard from a spreadsheet or CSV</h2>
+<p>Your agent reads a data file (CSV, JSON, a Google Sheet export) and produces an HTML dashboard: charts, tables, KPIs, whatever the data supports. Run it once to create it; run it again to update.</p>
+
+<div class="step-card">
+  <div class="step-num">Step 1 — Export your data</div>
+  <div class="step-body">Export your spreadsheet as CSV, or save a JSON snapshot. Drop it in your Showspace folder — e.g. <code>data/sales.csv</code>. You can also paste the data directly into the prompt.</div>
+</div>
+
+<div class="step-card">
+  <div class="step-num">Step 2 — Run this prompt</div>
+  <div class="step-body">
+    <div class="prompt-label">Copy and customize</div>
+    <div class="prompt-block">I have a CSV file at data/sales.csv with the following columns:
+[describe your columns: Date, Product, Revenue, Region, etc.]
+
+Create an HTML dashboard at analytics/sales-dashboard.html.
+
+Include:
+- 3–4 KPI cards at the top (total revenue, top product, growth %)
+- A bar chart showing [revenue by month / region / product] as inline SVG
+- A summary table with the top 10 rows
+
+Use a dark background (#0F0F10), gold accent (#C79A4E), and system fonts only.
+No external CDN dependencies. All CSS inline. All charts as SVG — no JavaScript libraries.
+
+Save the file and confirm the path.</div>
+  </div>
+</div>
+
+<div class="step-card">
+  <div class="step-num">Step 3 — Keep it live</div>
+  <div class="step-body">To update the dashboard, export a new CSV and run: <em>"Re-read data/sales.csv and regenerate analytics/sales-dashboard.html with the same layout."</em> Or set up a cron job with your agent on a schedule.</div>
+</div>
+
+<a class="example-link" href="../analytics/sales-dashboard.html">→ See the example Sales Dashboard</a>
+
+<hr class="section-divider">
+
+<h2>Pattern 2 — Personal blog or project log</h2>
+<p>Write a post whenever you want to capture something important. Your agent creates the file and adds it to the index. No CMS, no account, no publish button.</p>
+
+<div class="step-card">
+  <div class="step-num">Step 1 — Tell your agent about the post</div>
+  <div class="step-body">You don't need to write the whole post. Give your agent the key points and let it write the prose.</div>
+</div>
+
+<div class="step-card">
+  <div class="step-num">Step 2 — Run this prompt</div>
+  <div class="step-body">
+    <div class="prompt-label">Copy and customize</div>
+    <div class="prompt-block">Create a new blog post for my lite.computer Showspace.
+
+Title: [your title]
+Date: [today's date]
+Author: [your name]
+Key points: [bullet list of what happened / what was decided / what shipped]
+
+Write the post in a clear, direct first-person voice. No filler. 3–5 paragraphs.
+Save it as blog/[YYYY-MM-DD]-[slug].html.
+
+Then update blog/index.html to add this post at the top of the list, with title, date, and a one-sentence description.
+
+Use the same HTML/CSS style as the existing blog posts in blog/.</div>
+  </div>
+</div>
+
+<a class="example-link" href="../blog/index.html">→ See the example Blog</a>
+
+<hr class="section-divider">
+
+<h2>Pattern 3 — News digest or reading list</h2>
+<p>Your agent reads a set of sources, picks the most relevant stories, and writes them into a single page. Run it daily or on demand.</p>
+
+<div class="step-card">
+  <div class="step-num">Step 1 — Decide what you want to track</div>
+  <div class="step-body">Pick 3–6 sources: blogs, news sites, Hacker News threads, research feeds, industry newsletters. The more specific your sources, the more useful the digest.</div>
+</div>
+
+<div class="step-card">
+  <div class="step-num">Step 2 — Run this prompt</div>
+  <div class="step-body">
+    <div class="prompt-label">Copy and customize</div>
+    <div class="prompt-block">You are maintaining my [topic] digest at news/[filename].html.
+
+Check the following sources for new content from the past [7 days]:
+- [source URL 1]
+- [source URL 2]
+- [source URL 3]
+
+Select the [4–6] most relevant items. For each, write:
+- Source name
+- Title (your own words)
+- 2–3 sentence summary: what happened and why it matters for [your context]
+
+Rewrite news/[filename].html with today's digest. Keep the existing HTML structure.
+Update the issue number and date in the eyebrow line.</div>
+  </div>
+</div>
+
+<div class="step-card">
+  <div class="step-num">Step 3 — Schedule it</div>
+  <div class="step-body">Run the prompt manually whenever you want a refresh, or set a cron job: <em>"Every Monday morning, check my digest sources and update news/digest.html."</em> The token cost is roughly $0.03–0.10 per update — your agent does the reading so you don't have to.</div>
+</div>
+
+<a class="example-link" href="../news/ai-daily.html">→ See the example AI Daily Digest</a>
+
+<hr class="section-divider">
+
+<h2>Keeping pages fresh — two sync patterns</h2>
+<p>lite.computer is a pure viewer: it never calls AI and never spends a token. Freshness comes from your agent rewriting files. Two patterns cover almost every case.</p>
+
+<div class="step-card">
+  <div class="step-num">Pattern A — Scheduled refresh</div>
+  <div class="step-title">Your agent rewrites a page on a schedule</div>
+  <div class="step-body">A cron job, a launchd agent, or a Claude Code scheduled task runs a prompt like <em>"Re-read the sources and rewrite news/digest.html"</em> nightly. Each refresh costs roughly $0.03–0.10 in tokens, entirely under your control — you choose what runs, when, and how often. lite.computer picks the change up live the moment the file lands.</div>
+</div>
+
+<div class="step-card">
+  <div class="step-num">Pattern B — Data/presentation split</div>
+  <div class="step-title">The page reads a sibling data.json; refreshes rewrite only the data</div>
+  <div class="step-body">For dashboards and digests that update often, have your agent build the page once so it fetches <code>data.json</code> sitting next to it and renders from that. A refresh then rewrites only the small JSON file — never the layout. Cheaper per update, faster, and a regeneration can never mangle the page itself.
+    <div class="prompt-label" style="margin-top:12px">Copy and customize</div>
+    <div class="prompt-block">Build analytics/dashboard.html so that it loads analytics/data.json (a sibling file) with fetch() and renders the charts and tables from it. Then create data.json with the current numbers.
+
+From now on, when I ask you to refresh the dashboard, rewrite ONLY analytics/data.json — never the HTML.</div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<h2>Make it permanent — the lite-space snippet</h2>
+<p>Instead of pointing your agent at your Showspace in every conversation, paste this once into its standing instructions — <code>CLAUDE.md</code>, <code>AGENTS.md</code>, or custom instructions — with your real folder path:</p>
+<div class="prompt-block">My lite.computer Showspace is the folder at [PATH]. When I ask for HTML output, write it there as a single self-contained .html file: inline CSS, no build step, no server, relative links between pages. Every page must read on a phone as well as a desktop: include a viewport meta tag (width=device-width, initial-scale=1), size containers in relative units rather than fixed pixel widths, and give anything inherently wide such as a table, chart or code block its own horizontal scroll so the page body never scrolls sideways. Keep lite.html at the root updated as the index whenever you add a page. Comments the user writes live in .lite/comments.json, keyed by each page's path relative to the Showspace — in the same edit that renames or moves a page, update its key; in the same edit that deletes a page, delete its comments. A comment on a page that no longer exists cannot be opened by anyone and is litter, not an archive.</div>
+<p>Claude Code users can go one step further: the app ships a ready-made <code>lite-space</code> skill (see the Agent Helper in the top bar) that adds these conventions plus the data/presentation split as a recommended pattern.</p>
+
+<hr class="section-divider">
+
+<h2>A few general principles</h2>
+<p><b>One file = one page.</b> Don't put everything in one giant file. Create a folder structure that makes sense for the content — the sidebar becomes your navigation.</p>
+<p><b>Link everything.</b> Ask your agent to link each new file to at least 3 existing files. Over time, the links are what turn a folder of files into a navigable knowledge base. The Graph view in lite.computer makes this structure visible.</p>
+<p><b>Iterate, don't overengineer.</b> Start with the simplest version. A dashboard with 2 charts is better than a spec for a dashboard with 12. Add complexity when you actually need it.</p>
+<p><b>Your agent is the updater.</b> lite.computer never calls AI itself — it's a viewer. Your files update when you tell your agent to update them. You stay in control of what runs, when, and how much it costs.</p>
+
+<div class="nav">
+  ← <a href="../lite.html">Showspace home</a>
+  <a href="../use-cases.html">All use cases</a>
+  <a href="../welcome.html">How lite.computer works</a>
+  <a href="../news/ai-daily.html">AI Daily Digest</a>
+</div>
+</body></html>

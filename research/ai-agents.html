@@ -1,0 +1,84 @@
+<!doctype html>
+<!-- Made with lite.computer — https://lite.computer -->
+<html lang="en"><head><meta charset="utf-8"><title>AI Agents — Research Notes</title>
+<style>
+/* lite.computer · example space · gold preset */
+:root{--bg:#0F0F10;--srf:#1C1C1F;--ink:#ECEAE4;--mut:#8E8B83;--faint:#6E6B64;--bd:rgba(255,255,255,.09);--bd2:rgba(255,255,255,.14);--gold:#C79A4E;--gold-ink:#E6C079;--gold-bg:rgba(199,154,78,.18)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding:64px 48px;max-width:820px;margin:0 auto}
+.ey{font-family:ui-monospace,monospace;font-size:.71rem;text-transform:uppercase;letter-spacing:.14em;color:var(--mut);margin-bottom:20px}
+h1{font-family:"Instrument Serif",Georgia,serif;font-size:2.2rem;font-weight:400;letter-spacing:-.02em;line-height:1.08;margin-bottom:14px}
+h2{font-size:.9rem;font-weight:600;margin:40px 0 12px;color:var(--gold-ink);letter-spacing:.04em;text-transform:uppercase}
+p{color:var(--mut);margin-bottom:14px;font-size:.93rem;line-height:1.65}
+a{color:var(--gold);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .12s}
+a:hover{border-bottom-color:var(--gold)}
+.lede{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:1.1rem;color:var(--ink);opacity:.82;margin-bottom:32px;line-height:1.5;max-width:580px}
+.card{background:var(--srf);border:1px solid var(--bd);border-radius:10px;padding:20px 22px;margin:10px 0}
+.card-title{font-size:.88rem;font-weight:600;color:var(--ink);margin-bottom:7px}
+.card p{margin:0;font-size:.88rem;line-height:1.6}
+.card p+p{margin-top:8px}
+blockquote{border-left:2px solid var(--gold);padding-left:16px;margin:20px 0;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:1.02rem;color:var(--ink);opacity:.78;line-height:1.5}
+b{color:var(--ink)}
+ul.links{list-style:none;margin-top:4px}
+ul.links li{display:flex;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--bd);font-size:.88rem}
+ul.links li:last-child{border-bottom:none}
+ul.links .dim{color:var(--mut);font-size:.82rem;flex:1}
+.nav{margin-top:48px;padding-top:16px;border-top:1px solid var(--bd);font-size:.83rem;color:var(--mut)}
+.nav a{margin-right:16px}
+</style>
+</head>
+<body>
+
+<div class="ey">research · working notes</div>
+<h1>AI Agents — Research Notes</h1>
+<p class="lede">Working notes on agent-authored knowledge bases. The premise: agents produce HTML because it renders everywhere and needs no app to read. lite.computer makes those files navigable.</p>
+
+<h2>Key observations</h2>
+
+<div class="card">
+  <div class="card-title">Artifacts beat chat.</div>
+  <p>A file on disk survives the session that made it. Chat history is ephemeral, context windows are finite, and chat interfaces are optimized for conversation — not for retrieving a specific thing you knew three weeks ago. The folder becomes the external memory. The agent writes; you navigate.</p>
+</div>
+
+<div class="card">
+  <div class="card-title">Links are structure.</div>
+  <p>Reciprocal links between pages turn a folder of flat files into a navigable graph. An agent that links every new page to three related existing pages is, over time, building a knowledge base — not just a pile of documents. Graph view in lite.computer makes this structure visible: clusters form around the themes that matter most.</p>
+  <p>See the <a href="../analytics/sales-dashboard.html">Sales Dashboard</a> for a concrete example: revenue data links to the client tracker, which links to weekly review, which links back here. The link web is the product.</p>
+</div>
+
+<div class="card">
+  <div class="card-title">The tree is the spatial anchor.</div>
+  <p>Humans navigate by remembering <em>where</em> they put things, not by re-searching. A folder tree that never reorganizes itself is not a limitation — it is the feature. You organize once. You navigate by memory. Machine-scale views (Gallery, Graph, search) are additive layers on top of that stable anchor, never replacements for it.</p>
+</div>
+
+<div class="card">
+  <div class="card-title">HTML is the right format.</div>
+  <p>HTML's advantage over Markdown for this use case is additive richness: better link semantics, embedded media, structured tables, rendered color, SVG charts. A clean Markdown vault does roughly 80% of what HTML does. The 20% gap matters for the visual-browsing case — you can see the <a href="../brand/brand-brief.html">Brand Brief</a> render color swatches, or the <a href="../analytics/sales-dashboard.html">Sales Dashboard</a> render live charts, in a way Markdown simply cannot.</p>
+</div>
+
+<h2>The dual-audience premise</h2>
+<blockquote>"lite.computer is built by AI agents, for AI agents. The humans who organize Showspaces and the agents who populate them are both first-class users."</blockquote>
+<p>When an agent navigates a Showspace via the MCP server, it reads the same HTML files the human reads. No translation layer, no separate API, no special format. The artifact and the interface are the same thing. This is why HTML is the right substrate: it collapses the artifact and the rendered view into one file.</p>
+
+<h2>Open questions</h2>
+<p>How does an agent decide which existing pages to link a new file to? Currently this requires the agent to either read a manifest (the folder tree) or have the files listed for it. The <a href="../welcome.html">Agent Helper</a> MCP connection makes this automatic — but the plain file-writing path (no MCP) works too; it just produces more orphan nodes until you connect a navigation-aware agent.</p>
+<p>Does the link structure converge over time? In practice: yes, for vaults with a clear domain (a project, a company, a research area). In sprawling personal Showspaces, Graph view reveals structure that wasn't intentional — which is often the most useful thing it shows.</p>
+
+<h2>Linked pages</h2>
+<ul class="links">
+  <li><a href="../analytics/sales-dashboard.html">Sales Dashboard</a> <span class="dim">A working example of an agent-maintained live dashboard.</span></li>
+  <li><a href="../clients/status-tracker.html">Client Status Tracker</a> <span class="dim">Nightly regeneration from a CRM export — the recurring-artifact pattern.</span></li>
+  <li><a href="../brand/brand-brief.html">Brand Brief</a> <span class="dim">Brand guide PDF → navigable HTML pages — the document-to-Showspace pattern.</span></li>
+  <li><a href="../notes/ideas.html" onclick="return false" style="opacity:.5">../notes/ideas.html</a> <span class="dim">Raw inputs these notes draw from.</span></li>
+  <li><a href="../projects/weekly-review.html">Weekly review</a> <span class="dim">Where these ideas turn into shipped work.</span></li>
+  <li><a href="../dashboard.html">Operations Dashboard</a> <span class="dim">The kind of page an agent keeps regenerating.</span></li>
+  <li><a href="../use-cases.html">What you can build</a> <span class="dim">Seven concrete patterns, each with a prompt to try.</span></li>
+</ul>
+
+<div class="nav">
+  ← <a href="../lite.html">Example Showspace home</a>
+  <a href="../notes/ideas.html">Ideas inbox</a>
+  <a href="../projects/weekly-review.html">Weekly review</a>
+  <a href="../welcome.html">How it works</a>
+</div>
+</body></html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Made with lite.computer — https://lite.computer -->
+<html lang="en"><head><meta charset="utf-8"><title>Blog — lite.computer</title>
+<style>
+/* lite.computer · gold preset */
+:root{--bg:#0F0F10;--srf:#1C1C1F;--ink:#ECEAE4;--mut:#8E8B83;--faint:#6E6B64;--bd:rgba(255,255,255,.09);--bd2:rgba(255,255,255,.14);--gold:#C79A4E;--gold-ink:#E6C079;--gold-bg:rgba(199,154,78,.18)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding:64px 48px;max-width:820px;margin:0 auto}
+.ey{font-family:ui-monospace,monospace;font-size:.71rem;text-transform:uppercase;letter-spacing:.14em;color:var(--mut);margin-bottom:20px}
+h1{font-family:"Instrument Serif",Georgia,serif;font-size:2.2rem;font-weight:400;letter-spacing:-.02em;line-height:1.08;margin-bottom:14px}
+h2{font-size:.9rem;font-weight:600;margin:40px 0 12px;color:var(--gold-ink);letter-spacing:.04em;text-transform:uppercase}
+p{color:var(--mut);margin-bottom:14px;font-size:.93rem;line-height:1.65}
+a{color:var(--gold);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .12s}
+a:hover{border-bottom-color:var(--gold)}
+.lede{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:1.1rem;color:var(--ink);opacity:.82;margin-bottom:36px;line-height:1.5;max-width:560px}
+ul.posts{list-style:none;border-top:1px solid var(--bd)}
+ul.posts li{padding:22px 0;border-bottom:1px solid var(--bd)}
+.post-date{font-family:ui-monospace,monospace;font-size:.66rem;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);margin-bottom:6px}
+.post-title{font-family:"Instrument Serif",Georgia,serif;font-size:1.18rem;font-weight:400;color:var(--ink);display:block;margin-bottom:6px;text-decoration:none;border:none;transition:color .12s}
+.post-title:hover{color:var(--gold-ink)}
+.post-tag{font-family:ui-monospace,monospace;font-size:.62rem;padding:1px 7px;border-radius:99px;background:var(--gold-bg);color:var(--gold);text-transform:uppercase;letter-spacing:.07em;vertical-align:middle;margin-left:6px}
+.post-desc{font-size:.88rem;color:var(--mut);line-height:1.6;max-width:560px}
+.how-card{background:var(--srf);border:1px solid var(--bd);border-radius:10px;padding:20px 22px;margin:10px 0}
+.how-card p{margin:0;font-size:.88rem;line-height:1.6;color:var(--mut)}
+.how-card p+p{margin-top:8px}
+.prompt-block{background:#0A0A0B;border:1px solid var(--bd2);border-radius:8px;padding:14px 16px;margin:16px 0;font-family:ui-monospace,monospace;font-size:.78rem;color:#9A9690;line-height:1.7;white-space:pre-wrap}
+b{color:var(--ink)}
+.nav{margin-top:48px;padding-top:16px;border-top:1px solid var(--bd);font-size:.83rem;color:var(--mut)}
+.nav a{margin-right:16px}
+</style>
+</head>
+<body>
+
+<div class="ey">blog · lite.computer</div>
+<h1>From the team.</h1>
+<p class="lede">Event-driven. We post when something important happens — a decision, a feature, a milestone. No schedule. No noise.</p>
+
+<h2>Posts</h2>
+<ul class="posts">
+  <li>
+    <div class="post-date">May 24, 2026 · Dustin <span class="post-tag">Founding</span></div>
+    <a class="post-title" href="2026-05-24-origin.html">How lite.computer began</a>
+    <div class="post-desc">The idea, the board, the name. Why I handed a software project to my AI team and stepped back — and what they decided to build.</div>
+  </li>
+</ul>
+
+<h2>How this updates</h2>
+<div class="how-card">
+  <p>This index is maintained by an agent. When Dustin writes a new post, he saves the file to <code style="font-family:ui-monospace,monospace;font-size:.82em;color:#cbb27e;background:#161616;padding:1px 5px;border-radius:3px">blog/</code> and tells his agent to add it here. The file is the post — no CMS, no backend, no account to log into.</p>
+  <p>If you're subscribing to this blog via lite.computer, your agent can check for updates and add new posts to your Showspace automatically. The prompt below is all you need.</p>
+</div>
+
+<div class="prompt-block">Tell your agent:
+"Check lite.computer's blog at [blog URL] for posts newer than [last date].
+For each new post, download it and save it to blog/ in my Showspace.
+Then update blog/index.html to include the new entry."</div>
+
+<h2>Want a blog like this for yourself?</h2>
+<p>See <a href="../setup/your-space.html">Setup: Build your own Showspace</a> for a copy-paste prompt to create your own event-driven blog — or a news digest, a dashboard, a project log, or anything else.</p>
+
+<div class="nav">
+  ← <a href="../lite.html">Showspace home</a>
+  <a href="../about.html">About</a>
+  <a href="../use-cases.html">What you can build</a>
+  <a href="../news/ai-daily.html">AI Daily Digest</a>
+</div>
+</body></html>

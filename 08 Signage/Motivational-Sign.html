@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<!-- Made with lite.computer — https://lite.computer -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today, Let's · LightSpeed Holdings</title>
+<meta name="lite-preset" content="lightspeed-paper">
+<meta name="lite-accent" content="#2E8C96">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+
+:root{
+  --bg:#F6F5F1; --surface:#FFFFFF; --tint:#FBFAF7;
+  --ink:#1B2027; --mute:#66717D; --line:#E4E2DB; --soft:#EFEDE7;
+  --teal:#2E8C96; --petrol:#1F5F6B; --amber:#E9A73C; --terra:#D4703F;
+  --sage:#8AA87C; --slate:#6183AE; --accent:#216E77;
+  --up:#3D7A55; --down:#A8462F;
+  --display:'Outfit','Avenir Next',system-ui,sans-serif;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.72)}}
+.livedot{width:10px;height:10px;border-radius:999px;background:var(--up);display:inline-block;
+  animation:pulse 2s ease-in-out infinite;flex:none}
+/* Codex audit: only two of eleven pages honoured this, while the brand guide
+   claimed all of them did. Now every page does. */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;
+    animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+.dmark{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.dmark svg{flex:none}
+.dmark .word{font-family:var(--display);font-weight:500;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mute);white-space:nowrap}
+
+
+/* A packed word cloud. Same frame as the room sign so the two read as one
+   family on a wall. */
+body{background:var(--soft)}
+.sign{height:calc(100svh - 2.8vmin);margin:1.4vmin;position:relative;overflow:hidden;
+  background:var(--bg);border:1px solid var(--line);border-radius:2.4vmin;
+  box-shadow:0 2px 4px rgba(27,32,39,.04),0 24px 60px -30px rgba(27,32,39,.30)}
+
+.aura{position:absolute;border-radius:50%;pointer-events:none;z-index:0;
+  filter:blur(90px);opacity:.15;
+  transition:background-color 2600ms cubic-bezier(.4,0,.3,1)}
+.aura.a{width:112vmin;height:112vmin;top:-32vmin;left:-24vmin;
+  animation:driftA 30s ease-in-out infinite alternate}
+.aura.b{width:92vmin;height:92vmin;bottom:-28vmin;right:-20vmin;
+  animation:driftB 38s ease-in-out infinite alternate}
+@keyframes driftA{from{transform:translate3d(0,0,0) scale(1)}
+                  to{transform:translate3d(6vmin,4vmin,0) scale(1.12)}}
+@keyframes driftB{from{transform:translate3d(0,0,0) scale(1.1)}
+                  to{transform:translate3d(-5vmin,-5vmin,0) scale(1)}}
+
+.field{position:absolute;inset:0;z-index:1}
+/* every word is absolutely placed by the packer; top/left are its own box,
+   so no transform is needed and rotation is about its own centre */
+/* --rot is carried on the element so the keyframes can preserve it; without
+   that, animating transform would wipe the rotation off the upright words */
+/* --rot and --o are carried on the element so the keyframes can hand a word
+   back its own rotation and its own resting opacity */
+.cw{position:absolute;--rot:0deg;--o:.72;font-family:var(--display);font-weight:600;
+  text-transform:uppercase;letter-spacing:-.005em;white-space:nowrap;line-height:1;
+  color:var(--mute);opacity:var(--o);transform:rotate(var(--rot));
+  transform-origin:50% 50%;will-change:opacity,filter,transform}
+.cw.ink{color:var(--ink);--o:.64}
+.cw.ac{--o:.96}
+.cw.rot{--rot:-90deg}
+/* one word arriving, and one leaving */
+.cw.arrive{animation:cwArrive 620ms cubic-bezier(.19,1,.3,1) both}
+.cw.leave {animation:cwLeave 520ms cubic-bezier(.4,0,.6,1) forwards}
+@keyframes cwArrive{from{opacity:0;filter:blur(7px);
+  transform:rotate(var(--rot)) scale(.82)}
+  to{opacity:var(--o);filter:blur(0);transform:rotate(var(--rot)) scale(1)}}
+@keyframes cwLeave{to{opacity:0;filter:blur(5px);
+  transform:rotate(var(--rot)) scale(.94)}}
+
+/* the statement is a member of the cloud, not a layer above it: the packer
+   reserves its box and the other words butt right up against it */
+.phrase{position:absolute;z-index:2;font-family:var(--display);font-weight:600;
+  text-transform:uppercase;letter-spacing:-.032em;line-height:.96;color:var(--ink);
+  text-align:center;white-space:nowrap}
+.phrase .ln{display:block}
+.phrase .c{display:inline-block;will-change:opacity,filter,transform}
+.phrase .c.out{animation:letterOut 300ms cubic-bezier(.55,0,.75,1) both}
+.phrase .c.in {animation:letterIn 420ms cubic-bezier(.19,1,.3,1) both}
+@keyframes letterOut{to{opacity:0;filter:blur(10px);transform:translateY(-.12em)}}
+@keyframes letterIn{from{opacity:0;filter:blur(12px);transform:translateY(.16em)}}
+
+.brand{position:absolute;left:0;right:0;bottom:3.4vmin;z-index:3;
+  display:flex;align-items:center;justify-content:center;gap:1.1vmin}
+.brand svg{width:3vmin;height:3vmin;min-width:19px;min-height:19px}
+.brand span{font-family:var(--display);font-weight:500;font-size:max(9px,1.3vmin);
+  letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+
+#gauge{position:absolute;visibility:hidden;white-space:nowrap;left:-9999px;top:0;
+  font-family:var(--display);font-weight:600;text-transform:uppercase;
+  letter-spacing:-.005em;line-height:1}
+
+@media(prefers-reduced-motion:reduce){
+  .aura{animation:none}
+  .cw.out,.cw.in,.phrase .c.out,.phrase .c.in{animation-duration:1ms!important}
+}
+
+</style>
+</head>
+<body>
+<div class="sign" id="sign">
+  <span class="aura a" aria-hidden="true"></span>
+  <span class="aura b" aria-hidden="true"></span>
+  <div class="field" id="field" aria-hidden="true"></div>
+  <div class="phrase" id="phrase" aria-live="polite"></div>
+  <div class="brand"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LightSpeed Holdings">
+      <path d="M5 11 L18 24 L5 37" fill="none" stroke="#2E8C96" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18.5 11 L31.5 24 L18.5 37" fill="none" stroke="#E9A73C" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M32 11 L45 24 L32 37" fill="none" stroke="#D4703F" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg><span>LightSpeed Holdings</span></div>
+  <span id="gauge"></span>
+</div>
+<script>
+(function(){
+
+var $=function(s,r){return (r||document).querySelector(s)},
+    $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))},
+    NS='http://www.w3.org/2000/svg',
+    ease=function(t){return 1-Math.pow(1-t,3)},
+    fmt=function(n){return n.toLocaleString()},
+    pad=function(n){return String(n).padStart(2,'0')},
+    mk=function(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e};
+
+/* t0 is taken from the first animation frame, never from performance.now():
+   mixing the two clocks lets p go negative and the eased value explode. */
+function count(el){
+  var to=parseFloat(el.dataset.to), dp=parseInt(el.dataset.dp||'0',10), t0=null;
+  var done=false, fin=function(){done=true;
+    el.textContent = dp ? to.toFixed(dp) : (to>=1000?fmt(Math.round(to)):Math.round(to));};
+  setTimeout(fin,1800);
+  requestAnimationFrame(function step(ts){
+    if(done)return;
+    if(t0===null)t0=ts;
+    var p=Math.max(0,Math.min((ts-t0)/1500,1)), v=to*ease(p);
+    el.textContent = dp ? v.toFixed(dp) : (to>=1000?fmt(Math.round(v)):Math.round(v));
+    if(p<1)requestAnimationFrame(step);
+  });
+}
+function ring(svg,frac,col,w){
+  var r=46,C=2*Math.PI*r;
+  svg.appendChild(mk('circle',{cx:60,cy:60,r:r,fill:'none',stroke:'#EFEDE7','stroke-width':w||10}));
+  var a=mk('circle',{cx:60,cy:60,r:r,fill:'none',stroke:col,'stroke-width':w||10,
+    'stroke-linecap':'round',transform:'rotate(-90 60 60)',
+    'stroke-dasharray':C,'stroke-dashoffset':C});
+  svg.appendChild(a);
+  setTimeout(function(){ a.style.transition='stroke-dashoffset 1.3s cubic-bezier(.22,1,.36,1)';
+    a.setAttribute('stroke-dashoffset',C*(1-frac)); },260);
+  return a;
+}
+function sparkPath(v,W,H){
+  var mn=Math.min.apply(null,v), mx=Math.max.apply(null,v), rng=(mx-mn)||1, d='';
+  v.forEach(function(y,i){
+    var X=(i/(v.length-1))*W, Y=H-3-((y-mn)/rng)*(H-8);
+    d+=(i?'L':'M')+X.toFixed(1)+' '+Y.toFixed(1)+' ';
+  });
+  return d;
+}
+function drawSpark(svg){
+  var v=svg.dataset.s.split(',').map(Number), W=240,H=34, c=svg.dataset.c,
+      d=sparkPath(v,W,H);
+  var ar=mk('path',{d:d+'L'+W+' '+H+' L0 '+H+' Z',fill:c,opacity:.12});
+  var ln=mk('path',{d:d,fill:'none',stroke:c,'stroke-width':2,'stroke-linecap':'round'});
+  svg.appendChild(ar); svg.appendChild(ln);
+  var L=ln.getTotalLength();
+  ln.style.strokeDasharray=L; ln.style.strokeDashoffset=L;
+  setTimeout(function(){ ln.style.transition='stroke-dashoffset 1.4s ease'; ln.style.strokeDashoffset=0; },300);
+}
+var SETS=[{"t": "Work as a Team", "c": "#2E8C96", "w": ["Collaboration", "Trust", "Together", "Support", "Shared", "Handover", "Listen", "Backup", "Cover", "Rely", "Partner", "Crew", "Align", "Contribute", "Include", "Depend", "Assist", "Cooperate", "Relay", "Combine", "Pair", "Mutual", "Collective", "Rally", "Link", "Cohesion", "Bond", "Us", "Join", "Unit", "Common", "Carry", "Stand In", "Cohort", "Chorus", "Company", "Circle", "Bench", "Squad", "Ally", "Lift", "Share", "Trade", "Cross", "Merge", "Gather", "Pool", "Sync", "With", "Team", "Hands", "Effort", "Give", "Take", "Ask", "Offer", "Answer", "Cue", "Pass", "Reach"]}, {"t": "Encourage Others", "c": "#E9A73C", "w": ["Praise", "Notice", "Thank", "Lift", "Cheer", "Believe", "Champion", "Affirm", "Recognize", "Applaud", "Uplift", "Reassure", "Motivate", "Inspire", "Credit", "Nudge", "Root For", "Boost", "Welcome", "Say So", "Back", "Vouch", "Celebrate", "Hearten", "Commend", "Kudos", "Warmth", "Spot It", "Urge", "Prompt", "Cheer On", "Support", "Buoy", "Mean It", "Notice It", "Well Done", "Bravo", "Salute", "Honour", "Value", "See", "Hear", "Name", "Point", "Raise", "Send", "Write", "Tell", "Show", "Mark", "Nod", "Smile", "Ovation", "Respect", "Faith", "Hope", "Spark", "Fuel", "Carry", "Grow"]}, {"t": "Be a Leader", "c": "#D4703F", "w": ["Decide", "Own It", "Step Up", "Clarity", "Direction", "Example", "Steady", "Accountable", "Calm", "Judgment", "Initiative", "Responsibility", "Standard", "Speak Up", "Shield", "Trust", "Delegate", "Listen First", "Set Tone", "Anchor", "Guide", "Commit", "Resolve", "Model", "Serve", "Choose", "Begin", "Course", "Compass", "Steward", "Nerve", "Follow Through", "Carry", "Vision", "Answer", "Front", "Absorb", "Shelter", "Credit Up", "Blame In", "Plain Talk", "No Drama", "Show Up", "Hold", "Steer", "Frame", "Weigh", "Call It", "Stand", "Back Them", "Ask", "Admit", "Learn", "Adjust", "Protect", "Clear", "Sure", "Fair", "First", "Last"]}, {"t": "Strive for Excellence", "c": "#8AA87C", "w": ["Craft", "Detail", "Rigor", "Finish", "Refine", "Precision", "Standard", "Care", "Discipline", "Rework", "Test", "Verify", "Polish", "Depth", "Patience", "Accuracy", "Quality", "Mastery", "Practice", "Iterate", "Sharpen", "Exacting", "Thorough", "Proof", "Measure", "Better", "Attention", "Deliberate", "Persist", "Hone", "Pride", "Exact", "Finish Well", "Standards", "Check", "Again", "Trim", "Tighten", "Prove", "Repeat", "Study", "Draft", "Edit", "Read Back", "Slow", "Steady", "Sound", "True", "Clean", "Whole", "Right", "Once", "Deep", "Fine", "Sure", "Solid", "Firm", "Keen", "Apt", "Fit"]}, {"t": "Be Kind", "c": "#6183AE", "w": ["Patience", "Grace", "Listen", "Assume Best", "Generous", "Warmth", "Respect", "Time", "Attention", "Forgive", "Consider", "Notice", "Gentle", "Welcome", "Understand", "Care", "Humane", "Tact", "Space", "Steady", "Decent", "Thoughtful", "Present", "Open", "Empathy", "Ease", "Regard", "Manners", "Goodwill", "Human", "Trust", "Softly", "Mercy", "Charity", "Give Way", "Wait", "Hear Out", "No Edge", "Slow Down", "Ask First", "Soft", "Warm", "Near", "Calm", "Quiet", "Sure", "Held", "Seen", "Known", "Safe", "Kind", "Good", "Fair", "True", "Mild", "Free", "Full", "Glad", "Dear", "Real"]}];
+var LADDER=[6.2, 5.73, 5.44, 5.2, 4.98, 4.79, 4.62, 4.45, 4.3, 4.16, 4.03, 3.91, 3.79, 3.68, 3.57, 3.47, 3.37, 3.28, 3.19, 3.1, 3.02, 2.94, 2.87, 2.79, 2.72, 2.65, 2.59, 2.53, 2.46, 2.41, 2.35, 2.29, 2.24, 2.19, 2.14, 2.09, 2.04, 2.0, 1.95, 1.91, 1.87, 1.82, 1.78, 1.75, 1.71, 1.67, 1.64, 1.6, 1.57, 1.54, 1.5, 1.47, 1.44, 1.41, 1.38, 1.36, 1.33, 1.3, 1.28, 1.25];
+
+/* One statement takes about four and a half seconds end to end, and
+   something is moving for nearly all of it. */
+/* Timings slowed and spread 2026-09-07, S51.7. At 23ms between words and 950ms
+   of stillness the cloud snapped together and was gone — fine at a glance in a
+   kitchen, too abrupt on a loop where the eye is watching for the change. Every
+   interval is longer now, the words leave twice as gently as they did, and the
+   finished cloud stands nearly three seconds before it gives way.
+   The two CSS durations below must match ARRIVE and LEAVE. */
+var STEPW=34,     /* between one word arriving and the next */
+    ARRIVE=620, LEAVE=520, LEAVESTAG=14,
+    FULL=2600,    /* how long the finished cloud stands */
+    LETTER=20, PAD=2;
+var sign=$('#sign'), field=$('#field'), phrase=$('#phrase'), gauge=$('#gauge'), i=0;
+
+function vmin(){ return Math.min(sign.clientWidth, sign.clientHeight)/100 }
+
+/* measure a word exactly as it will be drawn */
+function measure(text,px,rot){
+  gauge.style.fontSize=px+'px';
+  gauge.textContent=text;
+  var r=gauge.getBoundingClientRect();
+  /* nw/nh are the element's own layout box; w/h are the box it occupies
+     once rotated. The two differ for upright words and that difference is
+     what makes them collide if you position by the corner. */
+  return rot ? {w:r.height,h:r.width,nw:r.width,nh:r.height}
+             : {w:r.width,h:r.height,nw:r.width,nh:r.height};
+}
+function hits(a,b){
+  return !(a.x+a.w+PAD<=b.x || b.x+b.w+PAD<=a.x ||
+           a.y+a.h+PAD<=b.y || b.y+b.h+PAD<=a.y);
+}
+
+/* ── the packer ────────────────────────────────────────────────────────
+   Largest word first, then walk an Archimedean spiral outward from the
+   middle until the box lands somewhere nothing else is. sqrt on the radius
+   makes the spiral cover area evenly instead of bunching at the centre, and
+   the x bias spreads it wider than tall, which is the shape of a page.
+   Words that never find a home are simply dropped. ───────────────────── */
+function pack(words, reserved, W, H){
+  var placed=reserved.slice(), out=[], cx=W/2, cy=H/2, v=vmin();
+  /* bias the spiral to the panel's own proportions so the cloud fills it
+     rather than sitting as a circle in the middle of a tall page */
+  var ar=W/H, xb=1.16*Math.sqrt(ar), yb=1.16/Math.sqrt(ar);
+  var TRIES=12000, STEP=Math.max(W,H)*0.70/Math.sqrt(TRIES), SQ=0.44;
+  /* fixed angular offsets: the growth is uneven, but the same every time */
+  var SEED=[0,2.4,1.1,4.7,3.3,0.8,5.6,2.0,4.1,1.7,3.9,5.1];
+  for(var k=0;k<words.length;k++){
+    var px=LADDER[Math.min(k,LADDER.length-1)]*v;
+    if(px<6)break;                                  /* below this it is noise */
+    var rot=(k%7===3||k%11===5) && k>4;             /* a regular minority upright */
+    var m=measure(words[k],px,rot), spot=null;
+    /* The spiral has to be able to reach the far corner, or large words
+       simply fail and the cloud never grows past a small disc.
+
+       A plain circular spiral fills an ellipse, and an ellipse has a smooth
+       edge. Blending it toward the SQUARE metric — dividing the direction
+       vector by its larger component — pushes words into the corners and
+       gives the mass a ragged rectangular silhouette instead. Every seventh
+       word starts its search well out from the middle, so a few deliberately
+       jut past the edge the way they do in a real cloud. */
+    /* a nudge, not a launch: enough to bulge the outline, not enough to
+       strand a word out on its own */
+    var t0 = (k%11===4 && k>8) ? Math.round(TRIES*0.085) : 0;
+    for(var t=t0;t<TRIES;t++){
+      var a=t*0.19+SEED[k%SEED.length], r=Math.sqrt(t)*STEP;
+      var ca=Math.cos(a), sa=Math.sin(a),
+          mx=Math.max(Math.abs(ca),Math.abs(sa))||1,
+          ux=ca*(1-SQ)+(ca/mx)*SQ, uy=sa*(1-SQ)+(sa/mx)*SQ;
+      var x=cx+r*ux*xb, y=cy+r*uy*yb;
+      var box={x:x-m.w/2,y:y-m.h/2,w:m.w,h:m.h};
+      if(box.x<6||box.y<6||box.x+box.w>W-6||box.y+box.h>H-6)continue;
+      var clash=false;
+      for(var j=0;j<placed.length;j++){ if(hits(box,placed[j])){clash=true;break} }
+      if(!clash){ spot=box; break }
+    }
+    if(spot){ placed.push(spot); out.push({t:words[k],px:px,rot:rot,box:spot,k:k,
+                                           nw:m.nw,nh:m.nh}) }
+  }
+  return out;
+}
+
+/* the statement, sized to the panel and broken so it stays a solid block */
+function layPhrase(text,W,H){
+  var v=vmin(), px=Math.min(W*0.13, H*0.155, 190);
+  var words=text.split(' ');
+  var lines = words.length<=2 ? [text]
+            : (words.length===3 ? [words[0]+' '+words[1], words[2]]
+                                : [words.slice(0,2).join(' '), words.slice(2).join(' ')]);
+  for(var guard=0;guard<40;guard++){
+    var wide=0;
+    lines.forEach(function(l){ wide=Math.max(wide,measure(l,px,false).w) });
+    if(wide<=W*0.76)break;
+    px*=0.94;
+  }
+  phrase.style.fontSize=px+'px';
+  phrase.innerHTML=lines.map(function(l){
+    return '<span class="ln">'+l.split('').map(function(c){
+      return c===' ' ? '<span class="c">&nbsp;</span>'
+                     : '<span class="c">'+c+'</span>' }).join('')+'</span>';
+  }).join('');
+  var pr=phrase.getBoundingClientRect(), sr=sign.getBoundingClientRect();
+  var pw=pr.width, ph=pr.height;
+  phrase.style.left=Math.round((W-pw)/2)+'px';
+  phrase.style.top =Math.round((H-ph)/2)+'px';
+  return {x:(W-pw)/2-4, y:(H-ph)/2-4, w:pw+8, h:ph+8};
+}
+
+function layout(setIndex){
+  var S=SETS[setIndex], W=sign.clientWidth, H=sign.clientHeight;
+  var reserved=[ layPhrase(S.t,W,H),
+                 {x:W*0.28,y:H-Math.max(52,H*0.085),w:W*0.44,h:Math.max(44,H*0.07)} ];
+  return pack(S.w, reserved, W, H);
+}
+function dress(e,o,S){
+  e.className='cw'+(o.rot?' rot':'')+(o.k%9===2?' ink':'')+(o.k%6===1?' ac':'');
+  e.textContent=o.t;
+  e.style.fontSize=o.px+'px';
+  /* centre the element on its packed box, so a rotated word's real footprint
+     is the box the packer reserved for it */
+  e.style.left=Math.round(o.box.x+o.box.w/2-o.nw/2)+'px';
+  e.style.top =Math.round(o.box.y+o.box.h/2-o.nh/2)+'px';
+  e.style.color = (o.k%6===1) ? S.c : '';
+}
+function draw(setIndex){
+  var S=SETS[setIndex], out=layout(setIndex);
+  field.innerHTML='';
+  out.forEach(function(o){
+    var e=document.createElement('span'); dress(e,o,S); field.appendChild(e);
+  });
+  $$('.aura').forEach(function(a){ a.style.backgroundColor=S.c });
+  return out.length;
+}
+
+/* a fixed scatter, so the tiles turn over in no obvious order but the same
+   no-obvious-order every time */
+function scatter(n){
+  var o=[], i;
+  for(i=0;i<n;i++)o.push(i);
+  for(i=n-1;i>0;i--){ var j=(i*7919+13)%(i+1), t=o[i]; o[i]=o[j]; o[j]=t }
+  return o;
+}
+
+/* ── the loop ──────────────────────────────────────────────────────────
+   The main word lands first and the supporting words gather around it, one
+   after another, largest first — which is also the packer's own order, so
+   the cloud accretes outward from the statement. When it is complete it
+   stands for a moment, then recedes from the outside in, and the next
+   statement takes its place. Something is moving almost the whole time. */
+
+function setPhrase(text, animate){
+  layPhrase(text, sign.clientWidth, sign.clientHeight);
+  if(!animate)return 0;
+  var cs=$$('.c',phrase);
+  cs.forEach(function(c,k){ c.style.animationDelay=(k*LETTER)+'ms'; c.classList.add('in') });
+  return ARRIVE + cs.length*LETTER;
+}
+
+function gather(idx){
+  var S=SETS[idx], out=layout(idx);
+  field.innerHTML='';
+  $$('.aura').forEach(function(a){ a.style.backgroundColor=S.c });
+
+  var phraseIn = setPhrase(S.t, true);
+
+  /* the words start arriving while the last letters are still landing */
+  out.forEach(function(o,k){
+    var e=document.createElement('span');
+    dress(e,o,S);
+    e.style.animationDelay=(k*STEPW)+'ms';
+    e.classList.add('arrive');
+    field.appendChild(e);
+  });
+  return Math.max(phraseIn, out.length*STEPW + ARRIVE);
+}
+
+function disperse(done){
+  var w=$$('.cw',field), n=w.length;
+  /* outside in: the last words placed are the furthest out, so reversing
+     the packing order makes the cloud recede toward the statement */
+  w.forEach(function(e,k){
+    e.style.animationDelay=((n-1-k)*LEAVESTAG)+'ms';
+    e.classList.remove('arrive');
+    e.classList.add('leave');
+  });
+  var cloudGone = (n-1)*LEAVESTAG + LEAVE;
+
+  var cs=$$('.c',phrase);
+  setTimeout(function(){
+    cs.forEach(function(c,k){ c.style.animationDelay=(k*LETTER)+'ms'; c.classList.add('out') });
+  }, Math.round(cloudGone*0.45));
+
+  setTimeout(done, cloudGone + 120);
+}
+
+function run(){
+  disperse(function(){
+    i=(i+1)%SETS.length;
+    var busy=gather(i);
+    setTimeout(run, busy + FULL);
+  });
+}
+
+function boot(){
+  draw(i);                       /* complete on first paint, for the thumbnail */
+  setTimeout(run, FULL+600);
+}
+if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(boot) } else { boot() }
+window.addEventListener('resize',function(){ draw(i) });
+
+
+})();
+</script>
+</body>
+</html>

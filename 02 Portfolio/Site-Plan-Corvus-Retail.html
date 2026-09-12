@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<!-- Made with lite.computer — https://lite.computer -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Plan · Corvus Retail</title>
+<meta name="lite-preset" content="lightspeed-paper">
+<meta name="lite-accent" content="#2E8C96">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* ═══ LightSpeed Holdings · shared shell ═══════════════════════════════ */
+:root{
+  --bg:#F6F5F1; --surface:#FFFFFF; --tint:#FBFAF7;
+  --ink:#1B2027; --mute:#66717D; --line:#E4E2DB; --soft:#EFEDE7;
+  --teal:#2E8C96; --petrol:#1F5F6B; --amber:#E9A73C; --terra:#D4703F;
+  --sage:#8AA87C; --slate:#6183AE; --accent:#216E77;
+  --up:#3D7A55; --down:#A8462F;
+  --display:'Outfit','Avenir Next',system-ui,sans-serif;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,monospace;
+  --r:14px;
+  --shadow:0 1px 2px rgba(27,32,39,.04), 0 10px 28px -16px rgba(27,32,39,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.55;
+     padding:40px 32px 72px;-webkit-font-smoothing:antialiased}
+/* A fixed 1180px column leaves a Studio Display mostly empty — the same
+   trap the terrain page hit. The column takes its width from the viewport
+   and stops before the rail gets silly. */
+.wrap{max-width:min(96vw,1760px);margin:0 auto}
+
+.masthead{padding-bottom:15px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.mh-top{display:flex;align-items:flex-start;justify-content:space-between;gap:26px}
+.brandmark{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none;padding-top:3px}
+.brandmark svg{width:32px;height:32px;flex:none}
+.brandmark .word{font-family:var(--display);font-weight:500;font-size:11px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--mute);margin-bottom:8px}
+h1{font-family:var(--display);font-weight:500;font-size:34px;line-height:1.04;letter-spacing:-.024em;
+   max-width:24ch}
+.mh-bot{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-top:13px;
+  flex-wrap:wrap}
+.lede{font-size:13.5px;color:var(--mute);max-width:54ch;line-height:1.55;margin:0}
+.metastrip{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+@media(max-width:820px){.mh-bot{align-items:flex-start;flex-direction:column;gap:13px}}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);
+  border-radius:999px;padding:5px 13px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--mute)}
+.pill b{color:var(--ink);font-weight:500}
+.pill .dot{width:7px;height:7px;border-radius:999px;background:var(--teal);flex:none}
+.pill.live .dot{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.72)}}
+.pill.amber .dot{background:var(--amber)} .pill.terra .dot{background:var(--terra)}
+.pill.sage .dot{background:var(--sage)}
+
+.lead{display:grid;gap:16px;grid-template-columns:1fr;align-items:stretch}
+@media(min-width:900px){.lead{grid-template-columns:minmax(0,1fr) 322px}}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);overflow:hidden}
+.card-h{display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+  padding:13px 16px 0}
+.card-t{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+.card-n{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--mute)}
+
+.stage{position:relative;height:clamp(300px,68vh,1040px)}
+canvas{display:block;width:100%;height:100%}
+
+/* ── the control panel. A real control: it pauses the model. ─────────── */
+.panel{position:absolute;left:16px;top:14px;background:rgba(255,255,255,.94);
+  border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);
+  padding:11px 13px 12px;display:flex;align-items:center;gap:13px;
+  backdrop-filter:saturate(1.2) blur(3px)}
+.pbtn{width:38px;height:38px;flex:none;border-radius:9px;border:1px solid var(--line);
+  background:var(--tint);display:grid;place-items:center;cursor:pointer;padding:0;
+  transition:background .16s ease, border-color .16s ease}
+.pbtn:hover{background:#fff;border-color:#CFC9BB}
+.pbtn svg{width:15px;height:15px;fill:var(--ink)}
+.pmeta{display:flex;flex-direction:column;gap:1px;min-width:112px}
+.pmeta .k{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.pmeta .b{font-family:var(--display);font-size:27px;font-weight:500;letter-spacing:-.02em;
+  line-height:1.02;font-variant-numeric:tabular-nums}
+.pmeta .b sup{font-size:14px;font-weight:400;color:var(--mute);vertical-align:top;margin-left:1px}
+.pdiv{width:1px;align-self:stretch;background:var(--line)}
+.pview{display:flex;flex-direction:column;gap:2px;min-width:104px}
+.pview .k{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.pview .v{font-size:13px;font-weight:500;line-height:1.15}
+.pview .s{font-family:var(--mono);font-size:9.5px;color:var(--mute)}
+
+.scalebar{position:absolute;right:16px;bottom:14px;font-family:var(--mono);font-size:9.5px;
+  letter-spacing:.1em;color:var(--mute);text-align:right}
+.scalebar u{display:block;height:4px;border:1px solid var(--mute);border-top:0;width:76px;
+  margin-bottom:4px;opacity:.55}
+.northmark{position:absolute;left:16px;bottom:14px;font-family:var(--mono);font-size:9.5px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:7px}
+.northmark i{width:1px;height:13px;background:var(--line)}
+
+/* ── the schedule rail ───────────────────────────────────────────────── */
+.rail{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:14px 12px 16px;display:flex;flex-direction:column;min-height:0}
+.rail h2{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--teal);font-weight:500;margin:0 4px 9px}
+.row{display:flex;align-items:center;gap:10px;padding:8px 8px;border-radius:9px;
+  cursor:pointer;position:relative;transition:background .18s ease}
+.row + .row{margin-top:1px}
+.row::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:1px;background:var(--soft)}
+.row:last-of-type::after{display:none}
+.row.on{background:#F1F6F6}
+.row.on::after{display:none}
+.row.on .nm{color:var(--ink);font-weight:500}
+.sw{width:11px;height:11px;border-radius:3px;flex:none}
+.row .nm{flex:1;min-width:0;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .sub{font-family:var(--mono);font-size:9.5px;color:var(--mute);letter-spacing:.04em;font-weight:400}
+.row .ar{font-family:var(--mono);font-size:11.5px;color:var(--ink);white-space:nowrap}
+.rowtop{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:7px}
+.rowtop::after{display:none}
+.rowtop .nm{font-size:13px}
+.railfoot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);margin-left:4px;margin-right:4px;
+  display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.railfoot .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.railfoot .v{font-family:var(--display);font-size:22px;font-weight:500;letter-spacing:-.02em}
+
+.stats{display:grid;gap:16px;grid-template-columns:repeat(2,1fr);margin-top:16px}
+@media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:13px 15px 14px}
+.stat .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--mute);margin-bottom:5px}
+.stat .v{font-family:var(--display);font-size:27px;font-weight:500;letter-spacing:-.025em;line-height:1.05}
+.stat .n{font-family:var(--mono);font-size:10px;color:var(--mute);margin-top:3px}
+.stat .v.up{color:var(--up)}
+.note{margin-top:16px;font-size:12px;color:var(--mute);max-width:96ch}
+@media (prefers-reduced-motion: reduce){ .pill.live .dot{animation:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="mh-top">
+    <div>
+      <div class="kicker">LightSpeed Holdings · 02 Portfolio · Asset Review</div>
+      <h1>Site Plan</h1>
+    </div>
+    <a class="brandmark" href="../lite.html" title="LightSpeed Holdings">
+      <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LightSpeed Holdings">
+        <path d="M5 11 L18 24 L5 37" fill="none" stroke="#2E8C96" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M18.5 11 L31.5 24 L18.5 37" fill="none" stroke="#E9A73C" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M32 11 L45 24 L32 37" fill="none" stroke="#D4703F" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="word">LightSpeed Holdings</span>
+    </a>
+  </div>
+  <div class="mh-bot">
+    <p class="lede">The Corvus Retail estate, massed to scale. Pick anything in the schedule to
+    inspect it; the model flies to it and keeps turning.</p>
+    <div class="metastrip"><span class="pill live"><i class="dot"></i> Turning</span><span class="pill">Corvus Retail &middot; <b>secondary</b></span><span class="pill amber"><i class="dot"></i> Phase <b>II</b></span><span class="pill sage"><i class="dot"></i> Consented</span></div>
+  </div>
+</header>
+
+<section class="lead">
+  <div class="card">
+    <div class="card-h">
+      <span class="card-t">Massing · Corvus Retail Park</span>
+      <span class="card-n" id="lod">Whole site · 1:1250</span>
+    </div>
+    <div class="stage">
+      <canvas id="scene"></canvas>
+
+      <div class="panel">
+        <button class="pbtn" id="pbtn" aria-label="Pause the model">
+          <svg id="picon" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="1" width="3.4" height="12" rx="1"/><rect x="7.6" y="1" width="3.4" height="12" rx="1"/></svg>
+        </button>
+        <div class="pmeta">
+          <span class="k">Bearing</span>
+          <span class="b" id="bearing">073<sup>°</sup></span>
+        </div>
+        <div class="pdiv"></div>
+        <div class="pview">
+          <span class="k">Inspecting</span>
+          <span class="v" id="viewName">Whole development</span>
+          <span class="s" id="viewSub">six units · 14.2 ha</span>
+        </div>
+      </div>
+
+      <div class="northmark"><span id="cardinal">NE</span><i></i><span>Site area 14.2 ha</span></div>
+      <div class="scalebar"><u></u><span id="scaleTxt">50 m</span></div>
+    </div>
+  </div>
+
+  <aside class="rail">
+    <h2>Schedule of accommodation</h2>
+    <div id="rows"></div>
+    <div class="railfoot">
+      <span class="k">Total GLA</span>
+      <span class="v" id="totalGla">—</span>
+    </div>
+  </aside>
+</section>
+
+<div class="stats">
+  <div class="stat"><div class="k">Gross lettable area</div><div class="v" id="s1">—</div><div class="n">across six units</div></div>
+  <div class="stat"><div class="k">Occupancy</div><div class="v up">96.4%</div><div class="n">by area, at review</div></div>
+  <div class="stat"><div class="k">Parking</div><div class="v">612</div><div class="n">spaces, 1 per 32 m²</div></div>
+  <div class="stat"><div class="k">Passing rent</div><div class="v">$8.41M</div><div class="n">a year, net</div></div>
+</div>
+
+<p class="note">Massing only. Volumes are the consented envelope, not the architect's drawing —
+heights are parapet, footprints are gross external. The camera completes one revolution every
+<b id="periodNote">20</b> seconds, so a capture of exactly that length loops with no seam.</p>
+
+</div>
+<script>
+"use strict";
+/* ═══ An architectural axonometric with a review sequence. ═════════════
+   Canvas 2D. No library, no WebGL.
+     · the idiom here is LINE, not shading — 2D is the right tool;
+     · nothing needs a GPU, so a headless capture cannot silently render an
+       empty canvas the way the WebGL terrain does;
+     · no third-party script, so the page makes no outbound request beyond
+       the shared font link every LightSpeed artifact carries.
+
+   THE SEQUENCE IS THE LOOP. In ORBIT_SECONDS the camera turns exactly once
+   AND completes one review: the whole development, a drill-down onto the
+   anchor store, and back out. Every animated quantity is a function of the
+   loop position and returns to its starting value, so a capture of exactly
+   that length closes on itself with no crossfade.
+
+   The play button really pauses. Time is accumulated, not sampled, so a
+   paused model holds its bearing. */
+
+const ORBIT_SECONDS = 20;
+document.getElementById("periodNote").textContent = ORBIT_SECONDS;
+
+const C = { teal:"#2E8C96", petrol:"#1F5F6B", amber:"#E9A73C", terra:"#D4703F",
+            sage:"#8AA87C", slate:"#6183AE" };
+const P = {
+  wall:"#EDEAE3", roof:"#F7F6F2", edge:"#8A8578", hair:"#BDB8AB",
+  glass:"#B9CBCE", glassLo:"#9FB6BB", mull:"#8FA3A7",
+  ground:"#F2F0EA", grid:"#E4E1D9", tarmac:"#E8E5DD", bay:"#D9D5CA",
+  shadow:"#E3E0D7", tree:"#C7D3BD", treeEdge:"#A5B599", plant:"#DCD8CE",
+  kerb:"#E0DCD2", door:"#7E9296"
+};
+
+const BUILDINGS = [
+  { nm:"Anchor store",   use:"A1 · food",       x:-46, z:-16, w:112, d:56, h:11.5, c:C.teal,  gla:6270, glz:"shopfront",  front:"S", plant:3, canopy:true, sign:true, cols:9 },
+  { nm:"Terrace A",      use:"A1 · comparison", x:-46, z: 54, w: 78, d:26, h: 8.2, c:C.amber, gla:2028, glz:"shopfront",  front:"N", bays:6, cols:7 },
+  { nm:"Terrace B",      use:"A1 · comparison", x: 44, z: 54, w: 52, d:26, h: 8.2, c:C.amber, gla:1352, glz:"shopfront",  front:"N", bays:4, cols:5 },
+  { nm:"Garden centre",  use:"A1 · bulky",      x: 78, z:-30, w: 44, d:40, h: 6.4, c:C.sage,  gla:1760, glz:"glasshouse", front:"W" },
+  { nm:"Drive-thru pod", use:"A3 · food",       x:-96, z: 52, w: 26, d:22, h: 5.1, c:C.terra, gla: 572, glz:"shopfront",  front:"E", canopy:true, cols:3 },
+  { nm:"Service yard",   use:"B8 · logistics",  x:-98, z:-34, w: 30, d:44, h: 7.0, c:C.slate, gla: 990, glz:"shed",       front:"E" },
+];
+const SLABS = [
+  { x:-30, z: 16, w: 96, d:26 }, { x: 72, z: 16, w: 46, d:26 },
+  { x:-30, z: 92, w: 96, d:18 }, { x: 60, z: 92, w: 58, d:18 },
+];
+const TREES = [
+  [-116,-52],[-100,-54],[-84,-56],[122,-50],[126,-24],[128,4],[130,32],
+  [-118,74],[-118,90],[96,110],[112,100],[124,72],[-40,-56],[-16,-58],[10,-58],[36,-57],[62,-56],
+  [-112,110],[-84,112],[-56,113],[-24,112],[8,113],[40,112],
+];
+const SITE = { x0:-132, z0:-66, x1:150, z1:122 };
+
+/* cars, laid into the bays. A deterministic scatter — the same every run,
+   which a reproducible capture needs. */
+const CARS = [];
+(() => {
+  let seed = 20260907;
+  const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+  const paint = ["#C9CBCF","#B6BDC4","#D6D2CA","#A9B3BC","#C2C6C0","#CFC7BC","#9FA9B2"];
+  for (const s of SLABS) {
+    for (let x = s.x + 1.9; x < s.x + s.w - 2.4; x += 2.6) {
+      for (const row of [0, 1]) {
+        if (rnd() > 0.72) continue;
+        const z = row ? s.z + s.d * 0.5 + 1.1 : s.z + 1.1;
+        CARS.push({ x, z, c: paint[(rnd() * paint.length) | 0], flip: row === 1 });
+      }
+    }
+  }
+})();
+
+/* ── the rail. The development sits above the units and is selectable. ── */
+const fmt = n => n.toLocaleString("en-US");
+const rows = document.getElementById("rows");
+let total = 0; BUILDINGS.forEach(b => total += b.gla);
+
+const ITEMS = [{ site:true, nm:"Whole development", use:"Corvus Retail Park", gla:total }, ...BUILDINGS];
+const rowEls = ITEMS.map((it, i) => {
+  const el = document.createElement("div");
+  el.className = "row" + (it.site ? " rowtop" : "");
+  el.innerHTML = `<span class="sw" style="background:${it.site ? "#1B2027" : it.c}"></span>
+    <span class="nm">${it.nm}<br><span class="sub">${it.use}</span></span>
+    <span class="ar">${fmt(it.gla)} m²</span>`;
+  el.addEventListener("click", () => { manual = true; select(i); });
+  rows.appendChild(el);
+  return el;
+});
+document.getElementById("totalGla").textContent = fmt(total) + " m²";
+document.getElementById("s1").textContent = fmt(total) + " m²";
+
+const lodEl = document.getElementById("lod");
+const viewName = document.getElementById("viewName");
+const viewSub = document.getElementById("viewSub");
+const scaleTxt = document.getElementById("scaleTxt");
+let sel = 0, manual = false;
+function select(i) {
+  sel = i;
+  rowEls.forEach((el, j) => el.classList.toggle("on", j === i));
+  const it = ITEMS[i];
+  viewName.textContent = it.nm;
+  viewSub.textContent = it.site ? "six units · 14.2 ha" : `${it.use} · ${fmt(it.gla)} m²`;
+  lodEl.textContent = it.site ? "Whole site · 1:1250" : `${it.nm} · 1:500`;
+  scaleTxt.textContent = it.site ? "50 m" : "10 m";
+}
+select(0);
+
+/* ── projection ──────────────────────────────────────────────────────── */
+const cv = document.getElementById("scene");
+const ctx = cv.getContext("2d");
+const FOCAL = 2100;
+let W = 0, H = 0, baseZoom = 1, K = 1;
+let TX = 10, TZ = 24, ZK = 1, TILT = 0.60, zoom = 1;
+
+function resize() {
+  const r = cv.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = Math.max(1, Math.round(r.width));
+  H = Math.max(1, Math.round(r.height));
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  baseZoom = Math.min(W / 296, H / 178);
+}
+new ResizeObserver(resize).observe(cv);
+resize();
+
+let sinT = 0, cosT = 1, cosP = 1, sinP = 0;
+/* YO drops a volume below the ground plane. Isolating one unit sinks the
+   rest away rather than simply hiding them, so the eye follows them out. */
+let YO = 0;
+function pr(x, y, z) {
+  y += YO;
+  x -= TX; z -= TZ;
+  const rx = x * cosT - z * sinT;
+  const rz = x * sinT + z * cosT;
+  const y2 =  y * cosP - rz * sinP;
+  const z2 =  y * sinP + rz * cosP;
+  const k = FOCAL / (FOCAL + z2 + 300);
+  return { x: W / 2 + rx * k * zoom, y: H / 2 - y2 * k * zoom + H * 0.03, z: z2 };
+}
+const shade = (hex, m) => {
+  const n = parseInt(hex.slice(1), 16);
+  const f = v => Math.round(Math.max(0, Math.min(255, v * m)));
+  return `rgb(${f((n>>16)&255)},${f((n>>8)&255)},${f(n&255)})`;
+};
+function poly(pts, fill, stroke, lw) {
+  ctx.beginPath();
+  pts.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+  ctx.closePath();
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = (lw || 1) * K; ctx.stroke(); }
+}
+const lerp = (a, b, t) => [a[0] + (b[0]-a[0])*t, a[1] + (b[1]-a[1])*t, a[2] + (b[2]-a[2])*t];
+const mix = (a, b, t) => a + (b - a) * t;
+const SUN = [-0.55, 0.66, -0.51];
+const litness = (nx, nz) => 0.80 + 0.20 * Math.max(0, nx * SUN[0] + nz * SUN[2]);
+function box(x, y, z, w, hh, d, top, side, edge, lw) {
+  const v = [[x,y,z],[x+w,y,z],[x+w,y,z+d],[x,y,z+d],
+             [x,y+hh,z],[x+w,y+hh,z],[x+w,y+hh,z+d],[x,y+hh,z+d]];
+  const faces = [[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]].map((ix, i) => ({
+    ix, n: [[0,0,-1],[1,0,0],[0,0,1],[-1,0,0]][i]
+  }));
+  const drawn = faces.map(f => ({ f, q: f.ix.map(i => pr(v[i][0], v[i][1], v[i][2])) }));
+  drawn.sort((a, b) => (b.q.reduce((s,p)=>s+p.z,0)) - (a.q.reduce((s,p)=>s+p.z,0)));
+  for (const d2 of drawn) poly(d2.q, shade(side, litness(d2.f.n[0], d2.f.n[2])), edge, lw);
+  poly([4,5,6,7].map(i => pr(v[i][0], v[i][1], v[i][2])), top, edge, lw);
+}
+
+/* ── elevations ──────────────────────────────────────────────────────── */
+function facesOf(b) {
+  const x0=b.x, x1=b.x+b.w, z0=b.z, z1=b.z+b.d, h=b.h;
+  const sides = [
+    { a:[x0,0,z0], b:[x1,0,z0], n:[0,0,-1], face:"N" },
+    { a:[x1,0,z0], b:[x1,0,z1], n:[1,0,0],  face:"E" },
+    { a:[x1,0,z1], b:[x0,0,z1], n:[0,0,1],  face:"S" },
+    { a:[x0,0,z1], b:[x0,0,z0], n:[-1,0,0], face:"W" },
+  ];
+  const out = sides.map(s => ({ kind:"wall", b, s,
+    quad:[s.a, s.b, [s.b[0],h,s.b[2]], [s.a[0],h,s.a[2]]],
+    mid:[(s.a[0]+s.b[0])/2, h/2, (s.a[2]+s.b[2])/2] }));
+  out.push({ kind:"roof", b, quad:[[x0,h,z0],[x1,h,z0],[x1,h,z1],[x0,h,z1]],
+             mid:[(x0+x1)/2, h, (z0+z1)/2] });
+  return out;
+}
+
+function drawWall(f) {
+  const b = f.b, s = f.s, h = b.h;
+  const q = f.quad.map(p => pr(p[0], p[1], p[2]));
+  const m = litness(s.n[0], s.n[2]);
+  poly(q, shade(P.wall, m), P.edge, 1);
+  const isFront = b.front === s.face;
+  const len = Math.hypot(s.b[0]-s.a[0], s.b[2]-s.a[2]);
+
+  if (b.glz === "shed") {
+    if (isFront) for (let i = 0; i < 3; i++) {
+      const t0 = 0.14 + i*0.27, g0 = lerp(s.a, s.b, t0), g1 = lerp(s.a, s.b, t0+0.17);
+      poly([[g0[0],0,g0[2]],[g1[0],0,g1[2]],[g1[0],h*0.62,g1[2]],[g0[0],h*0.62,g0[2]]]
+        .map(p => pr(p[0],p[1],p[2])), shade(P.plant, m), P.hair, 1);
+    }
+    return;
+  }
+  const glass = b.glz === "glasshouse";
+  if (!glass && !isFront) {
+    const r0 = lerp(s.a, s.b, 0.5);
+    const d = [pr(r0[0], h*0.06, r0[2]), pr(r0[0], h*0.94, r0[2])];
+    ctx.beginPath(); ctx.moveTo(d[0].x,d[0].y); ctx.lineTo(d[1].x,d[1].y);
+    ctx.strokeStyle = P.hair; ctx.lineWidth = K; ctx.stroke();
+    return;
+  }
+  const yTop = glass ? h*0.88 : h*0.60, yBot = glass ? h*0.10 : h*0.12;
+  const inset = glass ? 0.03 : 0.05;
+  const ga = lerp(s.a, s.b, inset), gb = lerp(s.a, s.b, 1-inset);
+  poly([[ga[0],yBot,ga[2]],[gb[0],yBot,gb[2]],[gb[0],yTop,gb[2]],[ga[0],yTop,ga[2]]]
+    .map(p => pr(p[0],p[1],p[2])), shade(glass ? P.glass : P.glassLo, m+0.06), P.mull, 1);
+
+  const n = Math.max(3, Math.round(len / (glass ? 4.5 : 5.5)));
+  ctx.strokeStyle = P.mull; ctx.lineWidth = 0.75*K; ctx.beginPath();
+  for (let i = 1; i < n; i++) {
+    const p = lerp(s.a, s.b, inset + (1-2*inset)*(i/n));
+    const a = pr(p[0], yBot, p[2]), c2 = pr(p[0], yTop, p[2]);
+    ctx.moveTo(a.x,a.y); ctx.lineTo(c2.x,c2.y);
+  }
+  ctx.stroke();
+
+  if (!glass) {
+    poly([[ga[0],h*0.64,ga[2]],[gb[0],h*0.64,gb[2]],[gb[0],h*0.80,gb[2]],[ga[0],h*0.80,ga[2]]]
+      .map(p => pr(p[0],p[1],p[2])), shade(b.c, m+0.16), null);
+    // signage on the fascia — blocks that read as a wordmark at distance
+    if (b.sign && isFront && ZK > 1.35) {
+      const widths = [0.055,0.04,0.05,0.038,0.05,0.045];
+      let t = 0.30;
+      for (const w of widths) {
+        const a = lerp(s.a, s.b, t), c2 = lerp(s.a, s.b, t+w);
+        poly([[a[0],h*0.685,a[2]],[c2[0],h*0.685,c2[2]],[c2[0],h*0.765,c2[2]],[a[0],h*0.765,a[2]]]
+          .map(p => pr(p[0],p[1],p[2])), "rgba(255,255,255,.86)", null);
+        t += w + 0.016;
+      }
+    }
+    // entrance doors, only worth drawing close in
+    if (isFront && ZK > 1.35) {
+      const da = lerp(s.a, s.b, 0.455), db = lerp(s.a, s.b, 0.545);
+      poly([[da[0],0,da[2]],[db[0],0,db[2]],[db[0],h*0.36,db[2]],[da[0],h*0.36,da[2]]]
+        .map(p => pr(p[0],p[1],p[2])), shade(P.door, m), P.mull, 1);
+    }
+    // colonnade in front of the shopfront
+    if (isFront && b.cols && ZK > 1.35) {
+      const off = s.n.map(v => v * 1.5);
+      for (let i = 0; i <= b.cols; i++) {
+        const p = lerp(s.a, s.b, 0.05 + 0.9*(i/b.cols));
+        box(p[0]+off[0]-0.35, 0, p[2]+off[2]-0.35, 0.7, h*0.62, 0.7, P.roof, P.wall, P.edge, 0.75);
+      }
+    }
+    /* ── second detail tier. Only drawn under close inspection, where it
+          is legible; at site scale it would be noise. ────────────────── */
+    if (isFront && ZK > 1.9) {
+      // door leaves in the entrance opening
+      for (let i = 0; i < 3; i++) {
+        const t0 = 0.462 + i * 0.028;
+        const da = lerp(s.a, s.b, t0), db = lerp(s.a, s.b, t0 + 0.022);
+        poly([[da[0],0.1,da[2]],[db[0],0.1,db[2]],[db[0],h*0.33,db[2]],[da[0],h*0.33,da[2]]]
+          .map(p => pr(p[0],p[1],p[2])), shade(P.glass, m + 0.1), P.mull, 0.75);
+      }
+      // bollards along the kerb line
+      const bo = s.n.map(v => v * 5.4);
+      const nb = Math.max(6, Math.round(len / 7));
+      for (let i = 0; i <= nb; i++) {
+        const p = lerp(s.a, s.b, 0.05 + 0.9 * (i / nb));
+        box(p[0]+bo[0]-0.22, 0, p[2]+bo[2]-0.22, 0.44, 1.05, 0.44,
+            "#D3CEC2", "#C6C1B4", "#A9A398", 0.6);
+      }
+      // trolley bay, off one end of the frontage
+      const tb = lerp(s.a, s.b, 0.14), to = s.n.map(v => v * 3.2);
+      box(tb[0]+to[0]-3.2, 0, tb[2]+to[2]-1.6, 6.4, 0.35, 3.2, "#E6E2D8", "#DAD5C9", P.hair, 0.6);
+      box(tb[0]+to[0]-3.2, 2.5, tb[2]+to[2]-1.6, 6.4, 0.3, 3.2, P.roof, P.wall, P.edge, 0.6);
+      box(tb[0]+to[0]-3.2, 0, tb[2]+to[2]-1.6, 0.3, 2.5, 0.3, P.roof, P.wall, P.edge, 0.6);
+      box(tb[0]+to[0]+2.9, 0, tb[2]+to[2]+1.3, 0.3, 2.5, 0.3, P.roof, P.wall, P.edge, 0.6);
+    }
+  }
+  if (b.bays) {
+    ctx.strokeStyle = P.edge; ctx.lineWidth = K; ctx.beginPath();
+    for (let i = 1; i < b.bays; i++) {
+      const p = lerp(s.a, s.b, i/b.bays);
+      const a = pr(p[0],0,p[2]), c2 = pr(p[0],h,p[2]);
+      ctx.moveTo(a.x,a.y); ctx.lineTo(c2.x,c2.y);
+    }
+    ctx.stroke();
+  }
+}
+
+function drawRoof(f) {
+  const b = f.b, h = b.h;
+  const q = f.quad.map(p => pr(p[0], p[1], p[2]));
+  if (b.glz === "glasshouse") {
+    poly(q, shade(P.glass, 1.06), P.mull, 1);
+    const n = Math.max(4, Math.round(b.w/5));
+    ctx.strokeStyle = P.mull; ctx.lineWidth = 0.75*K; ctx.beginPath();
+    for (let i = 1; i < n; i++) {
+      const x = b.x + b.w*(i/n);
+      const a = pr(x,h,b.z), c2 = pr(x,h,b.z+b.d);
+      ctx.moveTo(a.x,a.y); ctx.lineTo(c2.x,c2.y);
+    }
+    ctx.stroke(); return;
+  }
+  poly(q, P.roof, P.edge, 1);
+  const strips = Math.max(2, Math.round(b.d/17));
+  for (let i = 0; i < strips; i++) {
+    const zc = b.z + b.d*((i+0.5)/strips), half = Math.min(3.4, b.d/(strips*3.4));
+    poly([[b.x+b.w*0.08,h,zc-half],[b.x+b.w*0.92,h,zc-half],
+          [b.x+b.w*0.92,h,zc+half],[b.x+b.w*0.08,h,zc+half]]
+      .map(p => pr(p[0],p[1],p[2])), shade(P.glass, 1.1), P.mull, 0.75);
+  }
+  const bays = Math.max(3, Math.round(b.w/16));
+  ctx.strokeStyle = P.hair; ctx.lineWidth = 0.75*K; ctx.beginPath();
+  for (let i = 1; i < bays; i++) {
+    const x = b.x + b.w*(i/bays);
+    const a = pr(x,h,b.z), c2 = pr(x,h,b.z+b.d);
+    ctx.moveTo(a.x,a.y); ctx.lineTo(c2.x,c2.y);
+  }
+  ctx.stroke();
+  if (b.plant) for (let i = 0; i < b.plant; i++) {
+    const cx = b.x + b.w*(0.22 + i*0.26), cz = b.z + b.d*0.42;
+    const pw = Math.min(14,b.w*0.10), pd = Math.min(11,b.d*0.17);
+    box(cx, h, cz, pw, 2.1, pd, shade(P.plant,1.04), P.plant, P.hair, 0.75);
+    if (ZK > 1.9) {
+      // condenser fins on the plant, and a louvred screen around it
+      ctx.strokeStyle = P.hair; ctx.lineWidth = 0.6*K; ctx.beginPath();
+      for (let j = 1; j < 6; j++) {
+        const zz = cz + pd*(j/6);
+        const a = pr(cx, h+2.1, zz), c2 = pr(cx+pw, h+2.1, zz);
+        ctx.moveTo(a.x,a.y); ctx.lineTo(c2.x,c2.y);
+      }
+      ctx.stroke();
+      box(cx-1.3, h, cz-1.3, pw+2.6, 2.9, 0.28, P.roof, shade(P.wall,0.99), P.hair, 0.6);
+      box(cx-1.3, h, cz+pd+1.0, pw+2.6, 2.9, 0.28, P.roof, shade(P.wall,0.99), P.hair, 0.6);
+    }
+  }
+  if (ZK > 1.9) {
+    // roof access hatch and a ladder run, the small stuff that says "built"
+    box(b.x + b.w*0.06, h, b.z + b.d*0.08, 2.4, 0.5, 2.0, P.roof, P.wall, P.edge, 0.6);
+    box(b.x + b.w*0.72, h, b.z + b.d*0.14, 3.6, 0.9, 1.6, shade(P.plant,1.02), P.plant, P.hair, 0.6);
+  }
+  ctx.strokeStyle = shade(b.c, 1); ctx.lineWidth = 1.8*K;
+  ctx.beginPath(); q.forEach((p,i) => i ? ctx.lineTo(p.x,p.y) : ctx.moveTo(p.x,p.y));
+  ctx.closePath(); ctx.stroke();
+}
+
+function drawCanopy(b) {
+  if (!b.canopy) return;
+  const h = b.h*0.42, t = 0.7, proj = 6;
+  const cx = b.x + b.w*0.5, half = Math.min(18, b.w*0.22);
+  let x0,z0,x1,z1;
+  if (b.front === "S") { x0=cx-half; x1=cx+half; z0=b.z+b.d; z1=z0+proj; }
+  else if (b.front === "N") { x0=cx-half; x1=cx+half; z1=b.z; z0=z1-proj; }
+  else if (b.front === "E") { x0=b.x+b.w; x1=x0+proj; z0=b.z+b.d*0.3; z1=b.z+b.d*0.7; }
+  else { x1=b.x; x0=x1-proj; z0=b.z+b.d*0.3; z1=b.z+b.d*0.7; }
+  box(x0, h, z0, x1-x0, t, z1-z0, P.roof, P.wall, P.edge, 0.75);
+}
+
+/* ── ground, cars, trees ─────────────────────────────────────────────── */
+function drawGround(ga) {
+  if (ga < 0.02) return;
+  ctx.globalAlpha = ga;
+  const g = [[SITE.x0,0,SITE.z0],[SITE.x1,0,SITE.z0],[SITE.x1,0,SITE.z1],[SITE.x0,0,SITE.z1]]
+    .map(p => pr(p[0],p[1],p[2]));
+  poly(g, P.ground, null);
+  ctx.strokeStyle = P.grid; ctx.lineWidth = 0.75*K; ctx.beginPath();
+  for (let x = Math.ceil(SITE.x0/20)*20; x < SITE.x1; x += 20) {
+    const a = pr(x,0,SITE.z0), b2 = pr(x,0,SITE.z1); ctx.moveTo(a.x,a.y); ctx.lineTo(b2.x,b2.y);
+  }
+  for (let z = Math.ceil(SITE.z0/20)*20; z < SITE.z1; z += 20) {
+    const a = pr(SITE.x0,0,z), b2 = pr(SITE.x1,0,z); ctx.moveTo(a.x,a.y); ctx.lineTo(b2.x,b2.y);
+  }
+  ctx.stroke();
+  ctx.setLineDash([6*K,5*K]); poly(g, null, "#C9C4B6", 1.2); ctx.setLineDash([]);
+  for (const s of SLABS) {
+    poly([[s.x,0.06,s.z],[s.x+s.w,0.06,s.z],[s.x+s.w,0.06,s.z+s.d],[s.x,0.06,s.z+s.d]]
+      .map(p => pr(p[0],p[1],p[2])), P.tarmac, "#D5D1C6", 1);
+    ctx.strokeStyle = P.bay; ctx.lineWidth = 0.75*K; ctx.beginPath();
+    for (let x = s.x+2.6; x < s.x+s.w; x += 2.6) {
+      const a = pr(x,0.07,s.z+0.6), b2 = pr(x,0.07,s.z+s.d/2-0.6);
+      ctx.moveTo(a.x,a.y); ctx.lineTo(b2.x,b2.y);
+      const c2 = pr(x,0.07,s.z+s.d/2+0.6), d2 = pr(x,0.07,s.z+s.d-0.6);
+      ctx.moveTo(c2.x,c2.y); ctx.lineTo(d2.x,d2.y);
+    }
+    ctx.stroke();
+    const m0 = pr(s.x,0.07,s.z+s.d/2), m1 = pr(s.x+s.w,0.07,s.z+s.d/2);
+    ctx.strokeStyle = "#CFCABE"; ctx.lineWidth = K;
+    ctx.beginPath(); ctx.moveTo(m0.x,m0.y); ctx.lineTo(m1.x,m1.y); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
+
+/* The unit's own plot. It fades IN as the wider site fades out, so an
+   isolated building still stands on hardstanding rather than in mid-air. */
+function drawPlot(b, a) {
+  if (!b || a < 0.02) return;
+  ctx.globalAlpha = a;
+  const m = 15;
+  poly([[b.x-m,0.03,b.z-m],[b.x+b.w+m,0.03,b.z-m],
+        [b.x+b.w+m,0.03,b.z+b.d+m],[b.x-m,0.03,b.z+b.d+m]]
+    .map(p => pr(p[0],p[1],p[2])), P.ground, "#D9D5CA", 1);
+  // the forecourt apron along the shop front, with a kerb line
+  const fz0 = b.front === "S" ? b.z + b.d : b.z - 9;
+  poly([[b.x-2,0.05,fz0],[b.x+b.w+2,0.05,fz0],
+        [b.x+b.w+2,0.05,fz0+9],[b.x-2,0.05,fz0+9]]
+    .map(p => pr(p[0],p[1],p[2])), "#EDEAE2", P.kerb, 1);
+  ctx.globalAlpha = 1;
+}
+function drawShadows(alphaOf) {
+  const dx = 7.5, dz = 6.2;
+  for (const b of BUILDINGS) {
+    const a = alphaOf(b);
+    if (a < 0.02) continue;
+    ctx.globalAlpha = a;
+    poly([[b.x+dx,0.02,b.z+dz],[b.x+b.w+dx,0.02,b.z+dz],
+          [b.x+b.w+dx,0.02,b.z+b.d+dz],[b.x+dx,0.02,b.z+b.d+dz]]
+      .map(p => pr(p[0],p[1],p[2])), P.shadow, null);
+  }
+  ctx.globalAlpha = 1;
+}
+/* Anything far from the unit under inspection fades with it, so the
+   close-up is the building and its own forecourt, not the whole estate. */
+function nearFade(x, z, iso, cx, cz) {
+  if (iso < 0.02) return 1;
+  const d = Math.hypot(x - cx, z - cz);
+  const keep = d < 34 ? 1 : Math.max(0, 1 - (d - 34) / 22);
+  return 1 - iso * (1 - keep);
+}
+function drawCars(fade) {
+  const list = CARS.map(c => ({ c, z: pr(c.x, 0.7, c.z + 2.2).z }));
+  list.sort((a,b) => b.z - a.z);
+  for (const { c } of list) {
+    const a = fade(c.x, c.z);
+    if (a < 0.02) { continue; }
+    ctx.globalAlpha = a;
+    box(c.x, 0.08, c.z, 2.0, 0.85, 4.4, shade(c.c,1.05), c.c, "#A8A69E", 0.6);
+    box(c.x+0.18, 0.93, c.z+1.1, 1.64, 0.62, 2.2, shade(c.c,1.12), shade(c.c,0.92), "#A8A69E", 0.6);
+  }
+  ctx.globalAlpha = 1;
+}
+function drawTrees(fade) {
+  const list = TREES.map(t => ({ t, z: pr(t[0], 5.2, t[1]).z }));
+  list.sort((a,b) => b.z - a.z);
+  for (const { t } of list) {
+    const [x, z] = t, base = pr(x,0,z), top = pr(x,5.2,z);
+    const a = fade(x, z);
+    if (a < 0.02) continue;
+    ctx.globalAlpha = a;
+    ctx.strokeStyle = P.treeEdge; ctx.lineWidth = 1.2*K;
+    ctx.beginPath(); ctx.moveTo(base.x,base.y); ctx.lineTo(top.x,top.y); ctx.stroke();
+    const r = Math.max(2, 3.6 * zoom * (FOCAL/(FOCAL + top.z + 300)));
+    ctx.beginPath(); ctx.arc(top.x, top.y, r, 0, Math.PI*2);
+    ctx.fillStyle = P.tree; ctx.fill();
+    ctx.strokeStyle = P.treeEdge; ctx.lineWidth = 0.75*K; ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
+
+/* ── the frame ───────────────────────────────────────────────────────── */
+function draw(theta, focus, target, selB) {
+  sinT = Math.sin(theta); cosT = Math.cos(theta);
+  /* A retail shed is 112 m long and 11.5 m tall. From a plan-like angle it
+     reads as a tray, so the close-up drops nearly to eye level and the
+     elevation — not the roof — becomes the subject. */
+  TILT = mix(0.60, 0.26, focus);
+  cosP = Math.cos(TILT); sinP = Math.sin(TILT);
+  ZK = mix(1, 2.45, focus);   // close enough to inspect: at this range nothing else is on screen
+  zoom = baseZoom * ZK;
+  K = Math.max(0.55, Math.min(2.2, zoom / 4.2));
+  TX = mix(10, target[0], focus);
+  TZ = mix(24, target[1], focus);
+
+  /* Isolate: the unit under inspection stays, the rest sink away and fade,
+     so the close-up is one building in the foreground and nothing else. */
+  const iso = selB ? focus : 0;
+  const alphaOf = b => (b === selB ? 1 : Math.max(0, 1 - iso * 1.45));
+  const sinkOf  = b => (b === selB ? 0 : -iso * 22);
+  const fade = (x, z) => nearFade(x, z, iso, target[0], target[1]);
+
+  ctx.clearRect(0, 0, W, H);
+  YO = 0;
+  drawGround(1 - iso * 0.97);
+  drawPlot(selB, iso);
+  drawShadows(alphaOf);
+  drawTrees(fade); drawCars(fade);
+
+  const faces = [];
+  for (const b of BUILDINGS) {
+    if (alphaOf(b) < 0.02) continue;
+    YO = sinkOf(b);
+    for (const f of facesOf(b)) faces.push({ f, b, depth: pr(f.mid[0], f.mid[1], f.mid[2]).z });
+  }
+  faces.sort((a,b) => b.depth - a.depth);
+  for (const { f, b } of faces) {
+    ctx.globalAlpha = alphaOf(b); YO = sinkOf(b);
+    (f.kind === "roof" ? drawRoof : drawWall)(f);
+  }
+  for (const b of BUILDINGS) {
+    if (alphaOf(b) < 0.02) continue;
+    ctx.globalAlpha = alphaOf(b); YO = sinkOf(b);
+    drawCanopy(b);
+  }
+  ctx.globalAlpha = 1; YO = 0;
+
+  const deg = ((theta * 180 / Math.PI) % 360 + 360) % 360;
+  document.getElementById("bearing").innerHTML =
+    String(Math.round(deg)).padStart(3,"0") + "<sup>°</sup>";
+  document.getElementById("cardinal").textContent =
+    ["N","NE","E","SE","S","SW","W","NW"][Math.round(deg/45) % 8];
+}
+
+/* ── the review sequence, and the clock ──────────────────────────────── */
+const ease = x => (x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x+2,3)/2);
+const seg = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+const ANCHOR = BUILDINGS[0];
+const ANCHOR_T = [ANCHOR.x + ANCHOR.w/2, ANCHOR.z + ANCHOR.d/2 + 6];
+
+let playing = true, clock = 0, last = null;
+
+/* Filming hook, added 2026-09-07 for S51.7.
+   `clock` accumulates rAF deltas, which is right for a page being watched — a
+   paused model holds its bearing. It is wrong for a page being filmed: under a
+   driven capture clock the accumulated time does not land on the same number of
+   frames per revolution, so the take never closes exactly. Measured: a 20s orbit
+   came back with a visual period of 460 captured frames rather than 480.
+
+   This lets the capture set the loop position outright. Nothing else uses it,
+   and it cannot fire by accident — the page never calls it itself. */
+window.__setLoopPosition = function (u) {
+  playing = false;                       // stop accumulating; we are driving
+  clock = ((u % 1) + 1) % 1 * ORBIT_SECONDS * 1000;
+};
+const pbtn = document.getElementById("pbtn"), picon = document.getElementById("picon");
+const PAUSE_ICON = '<rect x="1" y="1" width="3.4" height="12" rx="1"/><rect x="7.6" y="1" width="3.4" height="12" rx="1"/>';
+const PLAY_ICON  = '<path d="M2 1.4 L11 7 L2 12.6 Z"/>';
+pbtn.addEventListener("click", () => {
+  playing = !playing;
+  picon.innerHTML = playing ? PAUSE_ICON : PLAY_ICON;
+  pbtn.setAttribute("aria-label", playing ? "Pause the model" : "Play the model");
+  if (playing) manual = false;
+});
+
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function frame(now) {
+  if (last !== null && playing) clock += now - last;
+  last = now;
+  const t = (clock / 1000 / ORBIT_SECONDS) % 1;
+
+  /* One review per revolution: the whole development, a drill-down onto the
+     anchor store, then back out. Both ends sit at focus 0, so the loop closes. */
+  let focus = 0;
+  if (t >= 0.30 && t < 0.40)      focus = ease(seg(t, 0.30, 0.40));
+  else if (t >= 0.40 && t < 0.82) focus = 1;
+  else if (t >= 0.82 && t < 0.94) focus = 1 - ease(seg(t, 0.82, 0.94));
+
+  if (!manual) {
+    const want = (t >= 0.28 && t < 0.90) ? 1 : 0;   // the click leads the camera
+    if (want !== sel) select(want);
+  }
+  const pick = manual && sel > 0 ? ITEMS[sel] : null;
+  draw(t * Math.PI * 2,
+       manual ? (sel === 0 ? 0 : 1) : focus,
+       pick ? [pick.x + pick.w/2, pick.z + pick.d/2 + 6] : ANCHOR_T,
+       pick || (manual ? null : ANCHOR));
+  requestAnimationFrame(frame);
+}
+if (reduced) { playing = false; draw(0.9, 0, ANCHOR_T, null); }
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

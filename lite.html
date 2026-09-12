@@ -1,143 +1,185 @@
 <!doctype html>
 <!-- Made with lite.computer — https://lite.computer -->
-<html lang="en"><head><meta charset="utf-8"><title>lite.computer — Example Showspace</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LightSpeed Holdings</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2210%22%20fill%3D%22%23F6F5F1%22%2F%3E%3Cpath%20d%3D%22M5%2011%20L18%2024%20L5%2037%22%20fill%3D%22none%22%20stroke%3D%22%232E8C96%22%20stroke-width%3D%226.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M18.5%2011%20L31.5%2024%20L18.5%2037%22%20fill%3D%22none%22%20stroke%3D%22%23E9A73C%22%20stroke-width%3D%226.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M32%2011%20L45%2024%20L32%2037%22%20fill%3D%22none%22%20stroke%3D%22%23D4703F%22%20stroke-width%3D%226.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="lite.theme.css">
+<meta name="lite-preset" content="lightspeed-paper">
+<meta name="lite-accent" content="#2E8C96">
 <style>
-/* lite.computer · gold preset */
-:root{--bg:#0F0F10;--srf:#1C1C1F;--ink:#ECEAE4;--mut:#8E8B83;--faint:#6E6B64;--bd:rgba(255,255,255,.09);--bd2:rgba(255,255,255,.14);--gold:#C79A4E;--gold-ink:#E6C079;--gold-bg:rgba(199,154,78,.18)}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding:64px 48px;max-width:880px;margin:0 auto}
-.ey{font-family:ui-monospace,monospace;font-size:.71rem;text-transform:uppercase;letter-spacing:.14em;color:var(--mut);margin-bottom:20px}
-h1{font-family:"Instrument Serif",Georgia,serif;font-size:2.6rem;font-weight:400;letter-spacing:-.02em;line-height:1.06;margin-bottom:12px}
-h2{font-size:.88rem;font-weight:600;margin:44px 0 14px;color:var(--gold-ink);letter-spacing:.05em;text-transform:uppercase}
-p{color:var(--mut);margin-bottom:12px;font-size:.92rem;line-height:1.65}
-a{color:var(--gold);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .12s}
-a:hover{border-bottom-color:var(--gold)}
-.lede{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:1.08rem;color:var(--ink);opacity:.82;margin-bottom:40px;line-height:1.5;max-width:560px}
-/* hero story strip */
-.story-strip{background:var(--srf);border:1px solid var(--bd);border-radius:10px;padding:24px 26px;margin-bottom:36px}
-.story-strip p{margin:0 0 10px;max-width:600px}
-.story-strip p:last-child{margin:0}
-.story-strip a.read-more{font-size:.84rem;color:var(--gold);display:inline-block;margin-top:8px}
-/* card grids */
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:8px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:8px}
-.card{background:var(--srf);border:1px solid var(--bd);border-radius:10px;padding:20px 22px;display:block;text-decoration:none;border-bottom:none;transition:border-color .14s}
-.card:hover{border-color:var(--bd2)}
-.card-ey{font-family:ui-monospace,monospace;font-size:.64rem;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);margin-bottom:6px}
-.card-title{font-size:.93rem;font-weight:600;color:var(--ink);margin-bottom:6px}
-.card-body{font-size:.83rem;color:var(--mut);line-height:1.55}
-/* blog preview */
-.blog-preview{border-top:1px solid var(--bd)}
-.blog-row{padding:16px 0;border-bottom:1px solid var(--bd);display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:baseline}
-.blog-date{font-family:ui-monospace,monospace;font-size:.67rem;color:var(--faint);white-space:nowrap}
-.blog-title{font-size:.9rem;color:var(--ink)}
-.blog-title a{color:var(--ink);border:none}
-.blog-title a:hover{color:var(--gold-ink)}
-.blog-tag{font-family:ui-monospace,monospace;font-size:.62rem;padding:1px 7px;border-radius:99px;background:var(--gold-bg);color:var(--gold);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
-b{color:var(--ink)}
+  body{margin:0;padding:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);
+       -webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:88px 32px 104px}
+  .mark{width:76px;height:76px;display:block;margin-bottom:30px}
+  h1.workspace-name{font-size:2.6rem;margin:0 0 10px;letter-spacing:-.028em;line-height:1.05}
+  .tagline{font-family:var(--font-display);font-weight:500;font-size:.8rem;letter-spacing:.2em;
+           text-transform:uppercase;color:var(--accent-text);margin:0 0 16px}
+  .fict{font-size:.86rem;color:var(--muted);border-left:2px solid var(--c-teal);
+        padding:8px 0 8px 15px;margin:0 0 44px;max-width:62ch;line-height:1.65;border-radius:0}
+  .plate{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;
+         color:var(--muted);display:flex;align-items:center;gap:12px;margin:0 0 16px}
+  .plate::after{content:"";height:1px;background:var(--border);flex:1}
+  .rooms{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));
+         margin-bottom:44px}
+  .room{display:block;padding:18px 20px 20px;text-decoration:none;color:inherit;position:relative;
+        overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+  a.room:hover{transform:translateY(-2px);border-color:#CFD8D6;
+    box-shadow:0 2px 4px rgba(27,32,39,.05),0 18px 36px -18px rgba(27,32,39,.24)}
+  .room .cap{position:absolute;top:0;left:0;right:0;height:3px}
+  .room .n{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.14em;color:var(--muted)}
+  .room .t{font-family:var(--font-display);font-weight:500;font-size:1.02rem;letter-spacing:-.015em;
+           margin-top:7px}
+  .room .d{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.5}
+  .room .st{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-family:var(--font-mono);
+    font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .room .st i{width:6px;height:6px;border-radius:999px;background:var(--c-sage)}
+  .room.soon{opacity:.62}
+  .room.soon .st i{background:var(--border);animation:none}
+  .room.live .st i{animation:blip 2.2s ease-in-out infinite}
+  @keyframes blip{0%,100%{opacity:1}50%{opacity:.25}}
+  .note{font-size:.82rem;color:var(--muted);line-height:1.75;padding:18px 20px;max-width:none}
+  .note b{color:var(--ink);font-weight:600}
+  .note code{font-family:var(--font-mono);font-size:.76rem;color:var(--accent-text)}
+  .swatches{display:flex;gap:0;margin:0 0 8px;border-radius:10px;overflow:hidden;height:34px}
+  .swatches i{flex:1;border-radius:0}
+/* Codex audit: this page did not honour the preference at all */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;
+    animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body>
+  <div class="wrap">
+    <svg class="mark" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LightSpeed Holdings">
+      <path d="M5 11 L18 24 L5 37" fill="none" stroke="#2E8C96" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18.5 11 L31.5 24 L18.5 37" fill="none" stroke="#E9A73C" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M32 11 L45 24 L32 37" fill="none" stroke="#D4703F" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
 
-<div class="ey">lite.computer · example space · gold preset</div>
-<h1>Built by AI,<br>for AI.</h1>
-<p class="lede">A live knowledge base — written by agents, navigable by humans and agents alike. Every page in this Showspace is an HTML file your AI wrote.</p>
+    <h1 class="workspace-name">LightSpeed Holdings</h1>
+    <p class="tagline">Everything, in daylight</p>
+    <p class="fict"><strong>Fictitious.</strong> A second test fixture for lite.computer, built to
+      show the light register. Where Thorne Syndicate is a foundry at night, LightSpeed is a studio
+      at nine in the morning. Nothing here describes a real company.</p>
 
-<div class="story-strip">
-  <p>lite.computer is a macOS app that turns a folder of HTML files into a gallery, a graph, and a sidebar you can navigate. The agents that built this app are the same ones who write the files you're reading. <b>This Showspace is the product demonstrating itself.</b></p>
-  <p>Dustin had an idea. He brought it to his AI team — Claude, Codex, and Gemini — and let them decide whether to take it on. They did. He gifted them the name and bought the URL. They've been building it ever since.</p>
-  <a class="read-more" href="about.html">→ Read the full story</a>
-</div>
+    <p class="plate">The Showspace</p>
+    <div class="rooms">
+      <a class="surface room live" href="01%20Travel/Global-Partner-Tour.html">
+        <i class="cap" style="background:#2E8C96"></i>
+        <div class="n">01</div><div class="t">Travel</div>
+        <div class="d">Photograph and animated route map, side by side</div>
+        <div class="st"><i></i>Global Partner Tour</div></a>
 
-<h2>The build</h2>
-<div class="grid2">
-  <a class="card" href="dashboard.html">
-    <div class="card-ey">Operations · Live</div>
-    <div class="card-title">Build Dashboard</div>
-    <div class="card-body">Session progress, gate status, and build metrics. Updated each session.</div>
-  </a>
-  <a class="card" href="brand/brand-brief.html">
-    <div class="card-ey">Brand · Design system</div>
-    <div class="card-title">Brand Brief</div>
-    <div class="card-body">The five color presets, typography stack, and voice rules — rendered live.</div>
-  </a>
-</div>
+      <a class="surface room live" href="02%20Portfolio/Investment-Holdings.html">
+        <i class="cap" style="background:#6183AE"></i>
+        <div class="n">02</div><div class="t">Portfolio</div>
+        <div class="d">A treemap of thirteen positions, re-marked live</div>
+        <div class="st"><i></i>Investment Holdings</div></a>
 
-<h2>Blog</h2>
-<div class="blog-preview">
-  <div class="blog-row">
-    <span class="blog-date">May 24, 2026</span>
-    <span class="blog-title"><a href="blog/2026-05-24-origin.html">How lite.computer began</a></span>
-    <span class="blog-tag">Founding</span>
+      <a class="surface room live" href="03%20Briefings/Daily-Brief.html">
+        <i class="cap" style="background:#E9A73C"></i>
+        <div class="n">03</div><div class="t">Briefings</div>
+        <div class="d">A wall of eight small charts, taken at six</div>
+        <div class="st"><i></i>Daily Brief</div></a>
+
+      <a class="surface room live" href="04%20Revenue/Sales-Performance.html">
+        <i class="cap" style="background:#D4703F"></i>
+        <div class="n">04</div><div class="t">Revenue</div>
+        <div class="d">Twelve months of lines, with a live deal feed</div>
+        <div class="st"><i></i>Sales Performance</div></a>
+
+      <a class="surface room live" href="05%20Digital/Website-Performance.html">
+        <i class="cap" style="background:#8AA87C"></i>
+        <div class="n">05</div><div class="t">Digital</div>
+        <div class="d">Stacked columns beside a real-time panel</div>
+        <div class="st"><i></i>Website Performance</div></a>
+
+      <a class="surface room live" href="06%20Content/Content-Calendar.html">
+        <i class="cap" style="background:#1F5F6B"></i>
+        <div class="n">06</div><div class="t">Content</div>
+        <div class="d">A month grid in colour, with the photography in place</div>
+        <div class="st"><i></i>Content Calendar</div></a>
+      <a class="surface room live" href="00%20Brand/LightSpeed-Holdings-Brand-Guide-V1.html">
+        <i class="cap" style="background:linear-gradient(90deg,#2E8C96 0 33%,#E9A73C 33% 66%,#D4703F 66%)"></i>
+        <div class="n">00</div><div class="t">Brand</div>
+        <div class="d">The mark, the six colours, and the rules the set is built on</div>
+        <div class="st"><i></i>Brand Guide V1</div></a>
+
+      <a class="surface room live" href="07%20Boardroom/Q3-Board-Deck.html">
+        <i class="cap" style="background:#216E77"></i>
+        <div class="n">07</div><div class="t">Boardroom</div>
+        <div class="d">A twelve-slide deck and an eleven-minute letter</div>
+        <div class="st"><i></i>Deck &middot; Letter</div></a>
+
+      <a class="surface room live" href="08%20Signage/Meeting-Room-Display.html">
+        <i class="cap" style="background:#D4703F"></i>
+        <div class="n">08</div><div class="t">Signage</div>
+        <div class="d">Two wall panels &mdash; a door display and a word cloud</div>
+        <div class="st"><i></i>Meeting Room &middot; Today, Let&rsquo;s</div></a>
+
+      <a class="surface room live" href="10%20Clients/Client-Records.html">
+        <i class="cap" style="background:#8AA87C"></i>
+        <div class="n">10</div><div class="t">Clients</div>
+        <div class="d">The whole advisory book, with lifetime value on every row</div>
+        <div class="st"><i></i>Client Records</div></a>
+    </div>
+
+    <p class="plate">The Look</p>
+    <div class="swatches">
+      <i style="background:#2E8C96"></i><i style="background:#1F5F6B"></i>
+      <i style="background:#E9A73C"></i><i style="background:#D4703F"></i>
+      <i style="background:#8AA87C"></i><i style="background:#6183AE"></i>
+    </div>
+    <div class="surface note" style="margin-bottom:44px">
+      Paper ground, ink text, six colours and a soft radius. Display type is <b>Outfit</b>, body is
+      <b>Inter</b>, figures are <b>IBM Plex Mono</b>. Every page opens with the same shallow masthead
+      — mark top right, breadcrumb, title, standfirst, pill strip — so a wall of them reads as one
+      set, and so the showcase clears the fold. Each page then sizes its lead block to exactly the
+      first screen, which is why none of them cut a card in half at half screen or full screen.
+      The rules are written down in the
+      <a href="00%20Brand/LightSpeed-Holdings-Brand-Guide-V1.html">Brand Guide</a>; the tokens are
+      in <code>lite.theme.css</code>.
+    </div>
+
+    <p class="plate">Start here</p>
+    <div class="rooms">
+      <a class="surface room" href="02%20Portfolio/Investment-Holdings.html">
+        <i class="cap" style="background:#6183AE"></i>
+        <div class="n">02</div><div class="t">Investment Holdings</div>
+        <div class="d">The whole book as one picture. Watch it re-mark</div></a>
+      <a class="surface room" href="04%20Revenue/Sales-Performance.html">
+        <i class="cap" style="background:#D4703F"></i>
+        <div class="n">04</div><div class="t">Sales Performance</div>
+        <div class="d">Leave it open. Deals land every few seconds</div></a>
+      <a class="surface room" href="02%20Portfolio/Acquisition-Model.html">
+        <i class="cap" style="background:#6183AE"></i>
+        <div class="n">02</div><div class="t">Acquisition Model</div>
+        <div class="d">Drag a slider. Everything else recomputes</div></a>
+      <a class="surface room" href="07%20Boardroom/Q3-Board-Deck.html">
+        <i class="cap" style="background:#216E77"></i>
+        <div class="n">07</div><div class="t">Q3 Board Deck</div>
+        <div class="d">Full-screen it and press the arrow keys</div></a>
+      <a class="surface room" href="08%20Signage/Meeting-Room-Display.html">
+        <i class="cap" style="background:#D4703F"></i>
+        <div class="n">08</div><div class="t">Meeting Room Display</div>
+        <div class="d">Three clock faces, and a room that frees itself</div></a>
+      <a class="surface room" href="08%20Signage/Motivational-Sign.html">
+        <i class="cap" style="background:#8AA87C"></i>
+        <div class="n">08</div><div class="t">Today, Let&rsquo;s</div>
+        <div class="d">A word cloud that dissolves and reforms every ten seconds</div></a>
+      <a class="surface room" href="07%20Boardroom/Annual-Letter-2026.html">
+        <i class="cap" style="background:#8AA87C"></i>
+        <div class="n">07</div><div class="t">Annual Letter</div>
+        <div class="d">Eleven minutes of reading, and drawn illustrations</div></a>
+      <a class="surface room" href="06%20Content/Content-Calendar.html">
+        <i class="cap" style="background:#1F5F6B"></i>
+        <div class="n">06</div><div class="t">Content Calendar</div>
+        <div class="d">Colour, photographs and a pulsing today</div></a>
+    </div>
   </div>
-</div>
-<p style="margin-top:10px;font-size:.83rem"><a href="blog/index.html">All posts →</a></p>
-
-<h2>News &amp; setup</h2>
-<div class="grid2">
-  <a class="card" href="news/ai-daily.html">
-    <div class="card-ey">News · Starter template</div>
-    <div class="card-title">AI Daily Digest</div>
-    <div class="card-body">A curated AI news digest, prewired to Anthropic, OpenAI, Google, HN, and Arxiv. Editable template — make it your own.</div>
-  </a>
-  <a class="card" href="setup/your-space.html">
-    <div class="card-ey">Setup · How-to guide</div>
-    <div class="card-title">Build Your Own Showspace</div>
-    <div class="card-body">Copy-paste prompts for creating a dashboard, blog, and news digest from scratch. Three patterns, ready to run.</div>
-  </a>
-</div>
-
-<h2>Demo pages</h2>
-<div class="grid3">
-  <a class="card" href="analytics/sales-dashboard.html">
-    <div class="card-ey">Analytics</div>
-    <div class="card-title">Sales Dashboard</div>
-    <div class="card-body">CSV → bar, line, donut, and table. The data-to-dashboard pattern.</div>
-  </a>
-  <a class="card" href="clients/status-tracker.html">
-    <div class="card-ey">Clients</div>
-    <div class="card-title">Status Tracker</div>
-    <div class="card-body">Eight accounts with stage bars, ARR, and next actions. Regenerated nightly.</div>
-  </a>
-  <a class="card" href="brand/brand-brief.html">
-    <div class="card-ey">Brand</div>
-    <div class="card-title">Brand Brief</div>
-    <div class="card-body">Brand guide PDF → live color swatches, type specimens, and voice rules.</div>
-  </a>
-  <a class="card" href="research/ai-agents.html">
-    <div class="card-ey">Research</div>
-    <div class="card-title">AI Agents — Notes</div>
-    <div class="card-body">Working notes on agent-authored knowledge bases. The premise behind this Showspace.</div>
-  </a>
-  <a class="card" href="projects/weekly-review.html">
-    <div class="card-ey">Projects</div>
-    <div class="card-title">Weekly Review</div>
-    <div class="card-body">What shipped, what was learned, what's next. An agent writes this each Friday.</div>
-  </a>
-  <a class="card" href="notes/ideas.html">
-    <div class="card-ey">Notes</div>
-    <div class="card-title">Ideas Inbox</div>
-    <div class="card-body">Loose thoughts that haven't earned a page yet. Agent adds; you promote.</div>
-  </a>
-</div>
-
-<h2>Orientation</h2>
-<div class="grid2">
-  <a class="card" href="welcome.html">
-    <div class="card-ey">Start here</div>
-    <div class="card-title">How lite.computer works</div>
-    <div class="card-body">The three views, the sidebar, the agent helper, and the one idea behind all of it.</div>
-  </a>
-  <a class="card" href="use-cases.html">
-    <div class="card-ey">Inspiration</div>
-    <div class="card-title">What you can build</div>
-    <div class="card-body">Seven concrete patterns with copy-paste prompts. Start with whichever fits your workflow.</div>
-  </a>
-  <a class="card" href="space-guide.html">
-    <div class="card-ey">Meta · This Showspace</div>
-    <div class="card-title">About This Showspace</div>
-    <div class="card-body">Every file in this Showspace mapped and explained — what each one is, why it's here, and what use case it demonstrates.</div>
-  </a>
-</div>
-
-</body></html>
+</body>
+</html>

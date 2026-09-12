@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<!-- Made with lite.computer — https://lite.computer -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian · Meeting Room Display</title>
+<meta name="lite-preset" content="lightspeed-paper">
+<meta name="lite-accent" content="#2E8C96">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+
+:root{
+  --bg:#F6F5F1; --surface:#FFFFFF; --tint:#FBFAF7;
+  --ink:#1B2027; --mute:#66717D; --line:#E4E2DB; --soft:#EFEDE7;
+  --teal:#2E8C96; --petrol:#1F5F6B; --amber:#E9A73C; --terra:#D4703F;
+  --sage:#8AA87C; --slate:#6183AE; --accent:#216E77;
+  --up:#3D7A55; --down:#A8462F;
+  --display:'Outfit','Avenir Next',system-ui,sans-serif;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.72)}}
+.livedot{width:10px;height:10px;border-radius:999px;background:var(--up);display:inline-block;
+  animation:pulse 2s ease-in-out infinite;flex:none}
+/* Codex audit: only two of eleven pages honoured this, while the brand guide
+   claimed all of them did. Now every page does. */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;
+    animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+.dmark{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.dmark svg{flex:none}
+.dmark .word{font-family:var(--display);font-weight:500;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mute);white-space:nowrap}
+
+
+/* Portrait, wall-mounted. Everything scales off vmin so the same file is
+   right on a 10-inch door tablet and on a 27-inch panel.
+
+   The sign draws its own frame. It is read in presentation mode with no
+   chrome and no comment bar, so nothing else supplies an edge — without one
+   it bleeds into the display and stops reading as an object on a wall. */
+body{background:var(--soft)}
+.sign{height:calc(100svh - 2.8vmin);margin:1.4vmin;
+  display:flex;flex-direction:column;padding:3.2vmin 3.6vmin 2.6vmin;gap:2.2vmin;
+  overflow:hidden;background:var(--bg);border:1px solid var(--line);
+  border-radius:2.4vmin;
+  box-shadow:0 2px 4px rgba(27,32,39,.04),0 24px 60px -30px rgba(27,32,39,.30)}
+.cols{flex:1;display:flex;flex-direction:column;gap:2.2vmin;min-height:0}
+.col{display:flex;flex-direction:column;gap:2.2vmin;min-height:0}
+.col.main{flex:1}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:2vmin}
+.dmark svg{width:4.4vmin;height:4.4vmin;min-width:26px;min-height:26px}
+/* min-font-size is not a CSS property; it did nothing */
+.dmark .word{font-size:max(9px,1.35vmin)}
+@media(max-aspect-ratio:3/4){.dmark .word{font-size:max(9px,1.6vmin)}}
+/* keep the vertical rhythm keyed to height on tall, narrow panels */
+@media(max-aspect-ratio:4/5){
+  .roomname{font-size:min(13vmin,10.5vh)}
+  .band{padding:min(3.4vmin,2.7vh) 3.6vmin}
+  .band .st{font-size:min(7.4vmin,5.9vh)}
+  .clk svg.face{max-width:min(17vmin,13vh)}
+  /* First clock flush left, last flush right, so the row spans exactly the
+     gutters the status band and the meeting list already use. Centring each
+     one inside its own third left them floating out of line with the sign. */
+  .clk{display:flex;flex-direction:column}
+  .clk:nth-child(1){align-items:flex-start;text-align:left}
+  .clk:nth-child(2){align-items:center;text-align:center}
+  .clk:nth-child(3){align-items:flex-end;text-align:right}
+  .clk:nth-child(1) .wx{justify-content:flex-start}
+  .clk:nth-child(2) .wx{justify-content:center}
+  .clk:nth-child(3) .wx{justify-content:flex-end}
+}
+.stat-chip{display:flex;align-items:center;gap:1.2vmin;font-family:var(--mono);
+  font-size:1.5vmin;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+
+.roomkind{font-family:var(--mono);font-size:1.7vmin;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1.1vmin}
+.roomname{font-family:var(--display);font-weight:500;font-size:13vmin;letter-spacing:-.035em;
+  line-height:.92}
+.roomsub{font-family:var(--mono);font-size:1.75vmin;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--mute);margin-top:1.4vmin}
+
+/* the status band is the whole point: readable from the far end of a corridor */
+.band{border-radius:2.2vmin;padding:3.4vmin 3.6vmin;color:#fff;
+  transition:background .8s ease;display:flex;align-items:baseline;
+  justify-content:space-between;gap:2vmin;flex-wrap:wrap}
+.band.lt{color:#1B2027}
+.band .st{font-family:var(--display);font-weight:600;font-size:7.4vmin;letter-spacing:-.03em;
+  line-height:1}
+.band .cd{font-family:var(--mono);font-size:2.5vmin;letter-spacing:.04em;
+  font-variant-numeric:tabular-nums;opacity:.92}
+.band .cd b{font-weight:500;font-size:3.1vmin;letter-spacing:.02em}
+
+.blk{flex:none}
+.blk .lb{font-family:var(--mono);font-size:1.5vmin;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1.3vmin;display:flex;align-items:center;gap:1.2vmin}
+.blk .lb::after{content:"";height:1px;background:var(--line);flex:1}
+.mtg{display:flex;gap:2.2vmin;align-items:baseline;padding:1.5vmin 0;
+  border-bottom:1px solid var(--soft)}
+.mtg:last-child{border-bottom:none}
+.mtg .tm{font-family:var(--mono);font-size:2.1vmin;color:var(--mute);
+  font-variant-numeric:tabular-nums;flex:none;width:15vmin}
+.mtg .ti{display:block;font-family:var(--display);font-weight:500;font-size:2.6vmin;
+  letter-spacing:-.014em;line-height:1.2}
+.mtg .wh{display:block;font-size:1.75vmin;color:var(--mute);margin-top:.5vmin}
+.mtg.now .tm{color:var(--ink)}
+.mtg.now .ti{font-size:3.4vmin}
+
+.chips{display:flex;flex-wrap:wrap;gap:1vmin;margin-top:1.6vmin}
+.chip{font-family:var(--mono);font-size:1.4vmin;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:.7vmin 1.6vmin;
+  background:var(--surface)}
+
+.spacer{flex:1;min-height:1vmin}
+
+/* three clock faces, one per office */
+.clocks{display:grid;grid-template-columns:repeat(3,1fr);gap:2vmin;
+  border-top:1px solid var(--line);padding-top:2.6vmin}
+.clk{text-align:center}
+.clk svg.face{width:100%;max-width:17vmin;height:auto;display:block;margin:0}
+.clk .ct{min-width:0}
+.clk .city{font-family:var(--display);font-weight:500;font-size:2.1vmin;letter-spacing:-.012em;
+  margin-top:1.3vmin}
+.clk .dig{font-family:var(--mono);font-size:1.65vmin;color:var(--mute);
+  font-variant-numeric:tabular-nums;margin-top:.4vmin}
+.clk .wx{display:flex;align-items:center;gap:1vmin;margin-top:1.1vmin}
+.clk .wx svg{width:3.2vmin;height:3.2vmin;flex:none}
+.clk .wx span{font-family:var(--mono);font-size:1.75vmin;font-variant-numeric:tabular-nums}
+.clk .wx small{font-family:var(--mono);font-size:1.35vmin;color:var(--mute)}
+
+.foot{display:flex;align-items:center;justify-content:space-between;gap:2vmin;
+  font-family:var(--mono);font-size:1.4vmin;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--mute);border-top:1px solid var(--line);padding-top:1.8vmin}
+
+/* Landscape: a panel turned sideways, or a desktop window. The clocks move
+   into a right-hand column and lie on their sides, so nothing overflows. */
+@media(min-aspect-ratio:4/5){
+  .sign{padding:2.6vmin 3.2vmin 2.2vmin}
+  .cols{flex-direction:row;gap:3.4vmin}
+  .col.main{flex:1.55;min-width:0}
+  .col.side{flex:1;justify-content:center;border-left:1px solid var(--line);
+    padding-left:3.4vmin;min-width:0}
+  .roomname{font-size:8.4vmin}
+  .roomsub{font-size:1.35vmin}
+  .band{padding:2.6vmin 3vmin}
+  .band .st{font-size:5vmin}
+  .band .cd{font-size:1.9vmin}
+  .blk .lb{font-size:1.2vmin}
+  .mtg .tm{width:12vmin;font-size:1.55vmin}
+  .mtg .ti{font-size:1.95vmin} .mtg.now .ti{font-size:2.5vmin}
+  .mtg .wh{font-size:1.35vmin}
+  .chip{font-size:1.1vmin;padding:.6vmin 1.4vmin}
+  .spacer{display:none}
+  .clocks{grid-template-columns:1fr;grid-auto-rows:1fr;gap:2.2vmin;border-top:none;
+    padding-top:0;align-content:center;height:100%}
+  .clk{display:grid;grid-template-columns:auto 1fr;gap:2.4vmin;align-items:center;text-align:left}
+  .clk svg.face{max-width:12.5vmin}
+  .clk .city{margin-top:0;font-size:2.2vmin}
+  .clk .dig{font-size:1.5vmin}
+  .clk .wx{justify-content:flex-start;margin-top:.9vmin}
+  .clk .wx svg{width:2.6vmin;height:2.6vmin}
+  .clk .wx span{font-size:1.6vmin} .clk .wx small{font-size:1.25vmin}
+  .foot{font-size:1.15vmin}
+}
+
+</style>
+</head>
+<body>
+<div class="sign">
+
+  <div class="srow">
+    <span class="dmark"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LightSpeed Holdings">
+      <path d="M5 11 L18 24 L5 37" fill="none" stroke="#2E8C96" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18.5 11 L31.5 24 L18.5 37" fill="none" stroke="#E9A73C" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M32 11 L45 24 L32 37" fill="none" stroke="#D4703F" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg><span class="word">LightSpeed Holdings</span></span>
+    <span class="stat-chip"><i class="livedot"></i><span id="sync">live</span></span>
+  </div>
+
+  <div class="cols">
+   <div class="col main">
+  <div class="blk">
+    <div class="roomkind">Conference room</div>
+    <div class="roomname">Meridian</div>
+    <div class="roomsub">Level 3 &middot; North wing &middot; 8 seats</div>
+  </div>
+
+  <div class="band" id="band">
+    <div class="st" id="status">&mdash;</div>
+    <div class="cd" id="countdown">&mdash;</div>
+  </div>
+
+  <div class="blk">
+    <div class="lb">Now</div>
+    <div id="now"></div>
+  </div>
+
+  <div class="blk">
+    <div class="lb">Next</div>
+    <div id="next"></div>
+  </div>
+
+  <div class="chips">
+    <span class="chip">Display</span><span class="chip">Video</span>
+    <span class="chip">Whiteboard</span><span class="chip">Hearing loop</span>
+    <span class="chip">Step-free</span>
+  </div>
+
+  <div class="spacer"></div>
+   </div>
+   <div class="col side">
+     <div class="clocks" id="clocks"></div>
+   </div>
+  </div>
+
+  <div class="foot">
+    <span>Book at the door or from your calendar</span>
+    <span id="stamp">&mdash;</span>
+  </div>
+
+</div>
+<script>
+(function(){
+
+var $=function(s,r){return (r||document).querySelector(s)},
+    $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))},
+    NS='http://www.w3.org/2000/svg',
+    ease=function(t){return 1-Math.pow(1-t,3)},
+    fmt=function(n){return n.toLocaleString()},
+    pad=function(n){return String(n).padStart(2,'0')},
+    mk=function(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e};
+
+/* t0 is taken from the first animation frame, never from performance.now():
+   mixing the two clocks lets p go negative and the eased value explode. */
+function count(el){
+  var to=parseFloat(el.dataset.to), dp=parseInt(el.dataset.dp||'0',10), t0=null;
+  var done=false, fin=function(){done=true;
+    el.textContent = dp ? to.toFixed(dp) : (to>=1000?fmt(Math.round(to)):Math.round(to));};
+  setTimeout(fin,1800);
+  requestAnimationFrame(function step(ts){
+    if(done)return;
+    if(t0===null)t0=ts;
+    var p=Math.max(0,Math.min((ts-t0)/1500,1)), v=to*ease(p);
+    el.textContent = dp ? v.toFixed(dp) : (to>=1000?fmt(Math.round(v)):Math.round(v));
+    if(p<1)requestAnimationFrame(step);
+  });
+}
+function ring(svg,frac,col,w){
+  var r=46,C=2*Math.PI*r;
+  svg.appendChild(mk('circle',{cx:60,cy:60,r:r,fill:'none',stroke:'#EFEDE7','stroke-width':w||10}));
+  var a=mk('circle',{cx:60,cy:60,r:r,fill:'none',stroke:col,'stroke-width':w||10,
+    'stroke-linecap':'round',transform:'rotate(-90 60 60)',
+    'stroke-dasharray':C,'stroke-dashoffset':C});
+  svg.appendChild(a);
+  setTimeout(function(){ a.style.transition='stroke-dashoffset 1.3s cubic-bezier(.22,1,.36,1)';
+    a.setAttribute('stroke-dashoffset',C*(1-frac)); },260);
+  return a;
+}
+function sparkPath(v,W,H){
+  var mn=Math.min.apply(null,v), mx=Math.max.apply(null,v), rng=(mx-mn)||1, d='';
+  v.forEach(function(y,i){
+    var X=(i/(v.length-1))*W, Y=H-3-((y-mn)/rng)*(H-8);
+    d+=(i?'L':'M')+X.toFixed(1)+' '+Y.toFixed(1)+' ';
+  });
+  return d;
+}
+function drawSpark(svg){
+  var v=svg.dataset.s.split(',').map(Number), W=240,H=34, c=svg.dataset.c,
+      d=sparkPath(v,W,H);
+  var ar=mk('path',{d:d+'L'+W+' '+H+' L0 '+H+' Z',fill:c,opacity:.12});
+  var ln=mk('path',{d:d,fill:'none',stroke:c,'stroke-width':2,'stroke-linecap':'round'});
+  svg.appendChild(ar); svg.appendChild(ln);
+  var L=ln.getTotalLength();
+  ln.style.strokeDasharray=L; ln.style.strokeDashoffset=L;
+  setTimeout(function(){ ln.style.transition='stroke-dashoffset 1.4s ease'; ln.style.strokeDashoffset=0; },300);
+}
+
+/* ── the schedule ─────────────────────────────────────────────────────
+   Anchored to the moment the sign is switched on, so the panel is always
+   mid-day rather than showing an empty room at three in the morning. The
+   countdown then runs on the real clock and the status changes on its own. */
+var t0=new Date(), MIN=6e4;
+function at(mins){return new Date(t0.getTime()+mins*MIN)}
+var BOOK=[
+ {s:at(-22),e:at(18), t:'Halvorsen renewal &mdash; legal review', w:'E. Vance, M. Hale, Legal &middot; 6 attending'},
+ {s:at(48), e:at(78), t:'Kestrel packaging review',           w:'P. Ashcroft &middot; 4 attending'},
+ {s:at(108),e:at(198),t:'Board pre-read',                     w:'Chair&rsquo;s office &middot; 9 attending'},
+ {s:at(228),e:at(273),t:'Vela clinical update',               w:'S. Ogden &middot; 5 attending'},
+ {s:at(303),e:at(363),t:'Northbeam quarterly &mdash; ops',       w:'R. Kaur &middot; 7 attending'}
+];
+/* Every time on this panel is New York time, because that is what the panel
+   says. Before this it printed the viewing machine's local clock under a
+   New York label. Real zone, so it survives daylight saving too. */
+var ZONE='America/New_York';
+function zparts(d,zone){
+  var o={};
+  new Intl.DateTimeFormat('en-GB',{timeZone:zone||ZONE,hour:'2-digit',minute:'2-digit',
+    second:'2-digit',hourCycle:'h23'}).formatToParts(d)
+    .forEach(function(p){o[p.type]=p.value});
+  return o;
+}
+function hm(d){var o=zparts(d);return o.hour+':'+o.minute}
+
+function row(b,cls){
+  return '<div class="mtg'+(cls?' '+cls:'')+'"><span class="tm">'+hm(b.s)+'&thinsp;&ndash;&thinsp;'+
+    hm(b.e)+'</span><span><span class="ti">'+b.t+'</span><span class="wh">'+b.w+'</span></span></div>';
+}
+
+/* mm:ss under an hour, h:mm:ss over it */
+function dur(ms){
+  var s=Math.max(0,Math.round(ms/1000)),
+      h=Math.floor(s/3600), m=Math.floor(s/60)%60;
+  return (h?h+':'+pad(m):m)+':'+pad(s%60);
+}
+var edge=null;                       /* when the current state stops being true */
+
+function paint(){
+  var n=new Date(), cur=null, soon=null, later=[];
+  BOOK.forEach(function(b){
+    if(n>=b.s&&n<b.e)cur=b;
+    else if(b.s>n){ if(!soon)soon=b; else later.push(b); }
+  });
+  var band=$('#band'), st=$('#status'), cd=$('#countdown');
+  band.classList.remove('lt');
+  if(cur){
+    band.style.background='#D4703F'; st.textContent='In use';
+    edge=cur.e; cd.dataset.lead='free again in'; cd.dataset.tail='at '+hm(cur.e);
+    $('#now').innerHTML=row(cur,'now');
+  } else if(soon && (soon.s-n)/MIN<=15){
+    band.style.background='#E9A73C'; band.classList.add('lt');
+    st.textContent='Starting soon';
+    edge=soon.s; cd.dataset.lead='starts in'; cd.dataset.tail='at '+hm(soon.s);
+    $('#now').innerHTML='<div class="mtg now"><span class="tm">&mdash;</span><span>'+
+      '<span class="ti">Free until '+hm(soon.s)+'</span>'+
+      '<span class="wh">Room is open. Please vacate on the hour</span></span></div>';
+  } else {
+    band.style.background='#8AA87C'; band.classList.add('lt');
+    st.textContent='Free';
+    edge = soon ? soon.s : null;
+    cd.dataset.lead = soon ? 'next in' : '';
+    cd.dataset.tail = soon ? ('at '+hm(soon.s)) : 'nothing else booked today';
+    $('#now').innerHTML='<div class="mtg now"><span class="tm">&mdash;</span><span>'+
+      '<span class="ti">Available now</span>'+
+      '<span class="wh">Walk in, or hold it from your calendar</span></span></div>';
+  }
+  var up=[]; if(soon)up.push(soon); up=up.concat(later);
+  $('#next').innerHTML=up.slice(0,3).map(function(b){return row(b)}).join('') ||
+    '<div class="mtg"><span class="tm">&mdash;</span><span class="ti">Nothing further today</span></div>';
+  var st=zparts(n);
+  $('#stamp').innerHTML='Synced '+st.hour+':'+st.minute+':'+st.second+' &middot; New York';
+}
+
+/* ── three offices, three faces ──────────────────────────────────────
+   Real analogue faces: the hands are rotated from the actual time in each
+   zone, and the second hand sweeps. Weather is a drawn icon, not a font. */
+var WX={
+ sun:  '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6" fill="#E9A73C"/>'+
+       '<g stroke="#E9A73C" stroke-width="1.7" stroke-linecap="round">'+
+       '<path d="M12 1.6v2.6M12 19.8v2.6M22.4 12h-2.6M4.2 12H1.6"/>'+
+       '<path d="M19.4 4.6l-1.9 1.9M6.5 17.5l-1.9 1.9M19.4 19.4l-1.9-1.9M6.5 6.5L4.6 4.6"/></g></svg>',
+ part: '<svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.6" fill="#E9A73C"/>'+
+       '<g stroke="#E9A73C" stroke-width="1.5" stroke-linecap="round">'+
+       '<path d="M9 1.8v2M2.2 9h2M14.6 3.4l-1.4 1.4M3.4 14.6l1.4-1.4"/></g>'+
+       '<path d="M8.6 19.4h9.2a3.4 3.4 0 0 0 .3-6.8 4.7 4.7 0 0 0-9-1 3.5 3.5 0 0 0-.5 7z" '+
+       'fill="#FFF" stroke="#737E8B" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+ cloud:'<svg viewBox="0 0 24 24"><path d="M6.8 19h10.4a3.7 3.7 0 0 0 .3-7.4 5.1 5.1 0 0 0-9.8-1.1A3.8 3.8 0 0 0 6.8 19z" '+
+       'fill="#FFF" stroke="#737E8B" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+ rain: '<svg viewBox="0 0 24 24"><path d="M6.8 15.4h10.4a3.7 3.7 0 0 0 .3-7.4 5.1 5.1 0 0 0-9.8-1.1 3.8 3.8 0 0 0-.9 8.5z" '+
+       'fill="#FFF" stroke="#737E8B" stroke-width="1.6" stroke-linejoin="round"/>'+
+       '<g stroke="#6183AE" stroke-width="1.8" stroke-linecap="round">'+
+       '<path d="M9 18l-1 3M13 18l-1 3M17 18l-1 3"/></g></svg>'
+};
+var CITIES=[
+ {c:'New York', z:'America/New_York', wx:'part', t:'18&deg;', d:'Partly cloudy'},
+ {c:'London',   z:'Europe/London',    wx:'rain', t:'12&deg;', d:'Light rain'},
+ {c:'Tokyo',    z:'Asia/Tokyo',       wx:'sun',  t:'21&deg;', d:'Clear'}
+];
+(function(){
+  var w=$('#clocks');
+  CITIES.forEach(function(C,i){
+    var d=document.createElement('div'); d.className='clk';
+    var ticks='';
+    for(var k=0;k<12;k++){
+      var a=k*30, lng=(k%3===0);
+      ticks+='<line x1="50" y1="'+(lng?9:11)+'" x2="50" y2="'+(lng?16:14)+'" '+
+        'stroke="'+(lng?'#1B2027':'#B9BCC2')+'" stroke-width="'+(lng?2.2:1.4)+'" '+
+        'stroke-linecap="round" transform="rotate('+a+' 50 50)"/>';
+    }
+    d.innerHTML=
+      '<svg class="face" viewBox="0 0 100 100" role="img" aria-label="Clock, '+C.c+'">'+
+        '<circle cx="50" cy="50" r="46" fill="#FFF" stroke="#E4E2DB" stroke-width="2"/>'+
+        ticks+
+        '<line class="hh" x1="50" y1="54" x2="50" y2="27" stroke="#1B2027" stroke-width="4.4" stroke-linecap="round"/>'+
+        '<line class="mh" x1="50" y1="56" x2="50" y2="17" stroke="#1B2027" stroke-width="3" stroke-linecap="round"/>'+
+        '<line class="sh" x1="50" y1="60" x2="50" y2="15" stroke="#D4703F" stroke-width="1.5" stroke-linecap="round"/>'+
+        '<circle cx="50" cy="50" r="3.2" fill="#1B2027"/>'+
+        '<circle cx="50" cy="50" r="1.3" fill="#FFF"/>'+
+      '</svg>'+
+      '<div class="ct"><div class="city">'+C.c+'</div>'+
+      '<div class="dig" data-dig="'+i+'">--:--</div>'+
+      '<div class="wx">'+WX[C.wx]+'<span>'+C.t+'</span><small>'+C.d+'</small></div></div>';
+    w.appendChild(d);
+    C.el=d;
+  });
+})();
+
+function hands(){
+  var n=new Date(), ms=n.getMilliseconds()/1000;
+  CITIES.forEach(function(C,i){
+    var o=zparts(n,C.z),
+        s=parseInt(o.second,10)+ms,
+        m=parseInt(o.minute,10)+s/60,
+        hr=parseInt(o.hour,10),
+        h=(hr%12)+m/60;
+    $('.hh',C.el).setAttribute('transform','rotate('+(h*30)+' 50 50)');
+    $('.mh',C.el).setAttribute('transform','rotate('+(m*6)+' 50 50)');
+    $('.sh',C.el).setAttribute('transform','rotate('+(s*6)+' 50 50)');
+    $('.dig',C.el).textContent=((hr%12)||12)+':'+o.minute+' '+(hr<12?'AM':'PM');
+  });
+  requestAnimationFrame(hands);
+}
+
+/* the countdown itself, once a second */
+function countdown(){
+  var cd=$('#countdown');
+  if(!edge){ cd.innerHTML=cd.dataset.tail||''; return }
+  var left=edge-new Date();
+  if(left<=0){ paint(); return }          /* the state just changed */
+  cd.innerHTML=(cd.dataset.lead||'')+' <b>'+dur(left)+'</b> &middot; '+
+               (cd.dataset.tail||'');
+}
+
+paint(); countdown();
+setInterval(countdown,1000);
+setInterval(paint,30000);               /* a slow backstop for the schedule */
+requestAnimationFrame(hands);
+
+})();
+</script>
+</body>
+</html>

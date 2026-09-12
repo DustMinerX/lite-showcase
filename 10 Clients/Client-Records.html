@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<!-- Made with lite.computer — https://lite.computer -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Records &middot; LightSpeed Advisory</title>
+<meta name="description" content="Every advisory client, with lifetime value — the whole book on one page.">
+<meta name="lite-preset" content="lightspeed-paper">
+<meta name="lite-accent" content="#2E8C96">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* ═══ LightSpeed Holdings · shared shell ═══════════════════════ */
+:root{
+  --bg:#F6F5F1; --surface:#FFFFFF; --tint:#FBFAF7;
+  --ink:#1B2027; --mute:#66717D; --line:#E4E2DB; --soft:#EFEDE7;
+  --teal:#2E8C96; --petrol:#1F5F6B; --amber:#E9A73C; --terra:#D4703F;
+  --sage:#8AA87C; --slate:#6183AE; --accent:#216E77;
+  --up:#3D7A55; --down:#A8462F;
+  --display:'Outfit','Avenir Next',system-ui,sans-serif;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,monospace;
+  --r:14px;
+  --shadow:0 1px 2px rgba(27,32,39,.04), 0 10px 28px -16px rgba(27,32,39,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.55;
+     padding:40px 32px 72px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto}
+
+.masthead{padding-bottom:15px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.mh-top{display:flex;align-items:flex-start;justify-content:space-between;gap:26px}
+.brandmark{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none;padding-top:3px}
+.brandmark svg{width:32px;height:32px;flex:none}
+.brandmark .word{font-family:var(--display);font-weight:500;font-size:11px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--mute);margin-bottom:8px}
+h1{font-family:var(--display);font-weight:500;font-size:34px;line-height:1.04;letter-spacing:-.024em;
+   max-width:24ch}
+.mh-bot{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-top:13px;
+  flex-wrap:wrap}
+.lede{font-size:13.5px;color:var(--mute);max-width:54ch;line-height:1.55;margin:0}
+.metastrip{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+@media(max-width:820px){.mh-bot{align-items:flex-start;flex-direction:column;gap:13px}}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);
+  border-radius:999px;padding:5px 13px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--mute)}
+.pill b{color:var(--ink);font-weight:500}
+.pill .dot{width:7px;height:7px;border-radius:999px;background:var(--teal);flex:none}
+.pill.amber .dot{background:var(--amber)} .pill.terra .dot{background:var(--terra)}
+
+section{margin-top:46px}
+section.lead{margin-top:0}
+h2{font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+   color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:12px}
+h2::after{content:"";height:1px;background:var(--line);flex:1}
+h2 .note{color:var(--mute);letter-spacing:.06em;text-transform:none;font-weight:400}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}h1{font-size:32px}}
+@media(max-width:600px){.g4{grid-template-columns:1fr}body{padding:28px 18px 56px}
+  .brandmark .word{display:none}}
+
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.tile:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(27,32,39,.05),0 18px 36px -18px rgba(27,32,39,.24)}
+.tile .cap{position:absolute;top:0;left:0;right:0;height:3px;background:var(--teal)}
+.tile.amber .cap{background:var(--amber)} .tile.terra .cap{background:var(--terra)}
+.tile.sage .cap{background:var(--sage)} .tile.slate .cap{background:var(--slate)}
+.label{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--mute);margin-bottom:12px}
+.big{font-family:var(--display);font-weight:500;font-size:34px;letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;line-height:1}
+.big .unit{font-size:15px;color:var(--mute);letter-spacing:0}
+.sub{font-size:12px;color:var(--mute);margin-top:9px;display:flex;align-items:center;gap:7px}
+
+/* ═══ the records themselves ═══════════════════════════════ */
+.records{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);overflow:hidden}
+/* The table scrolls inside its own box on a narrow screen rather than making
+   the page scroll sideways. Below 760px it stops being a table entirely. */
+.scroller{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:920px}
+thead th{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--mute);font-weight:500;text-align:left;padding:14px 16px;background:var(--tint);
+  border-bottom:1px solid var(--line);white-space:nowrap}
+tbody th{text-align:left;font-weight:500;padding:15px 16px;vertical-align:top}
+tbody td{padding:15px 16px;vertical-align:top;color:var(--mute)}
+tbody tr+tr th,tbody tr+tr td{border-top:1px solid var(--soft)}
+tbody tr:hover th,tbody tr:hover td{background:var(--tint)}
+.cwho{display:flex;align-items:center;gap:13px}
+.cmark{width:40px;height:40px;border-radius:9px;flex:none;display:block;
+  background:var(--surface);border:1px solid var(--line)}
+.cname{display:block;font-family:var(--display);font-size:15.5px;font-weight:500;color:var(--ink);
+  letter-spacing:-.012em}
+.cmeta{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--mute);margin-top:4px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.c-since,.c-year{white-space:nowrap}
+.c-year{color:var(--ink)}
+.ltv{display:block;font-size:14px;color:var(--ink);letter-spacing:-.01em}
+.bar{display:block;height:3px;border-radius:999px;background:var(--soft);margin-top:7px;
+  position:relative;min-width:60px}
+.bar::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:999px;
+  background:var(--teal)}
+.c-note{font-size:12.5px;line-height:1.5;max-width:34ch}
+.c-lead{white-space:nowrap}
+.tag{display:inline-flex;align-items:center;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;
+  text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap;
+  background:rgba(46,140,150,.13);color:var(--petrol)}
+.tag.amber{background:rgba(233,167,60,.17);color:#8A6414}
+.tag.terra{background:rgba(212,112,63,.15);color:#A8462F}
+.tag.slate{background:rgba(97,131,174,.15);color:#3F5F87}
+
+/* Below 760px each row becomes a card, because a seven-column table on a
+   phone is a scroll bar with data behind it. */
+@media(max-width:760px){
+  table{min-width:0}
+  .scroller{overflow-x:visible}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  tbody tr{display:block;padding:16px 16px 18px}
+  tbody tr+tr{border-top:1px solid var(--line)}
+  tbody th,tbody td{display:block;padding:0;border:0!important;background:none!important}
+  .cwho{gap:12px}
+  .cmark{width:44px;height:44px}
+  tbody tr:hover th,tbody tr:hover td{background:none}
+  .c-lead,.c-since{display:inline-block;font-family:var(--mono);font-size:10.5px;color:var(--mute);
+    margin-top:8px}
+  .c-since::before{content:"\00b7\00a0"}
+  td.c-lead{margin-right:2px}
+  .c-ltv{margin-top:12px}
+  .ltv{font-size:17px}
+  .c-year{font-family:var(--mono);font-size:11.5px;color:var(--mute);margin-top:6px}
+  .c-year::before{content:"This year\00a0\00a0"}
+  td:has(.tag){margin-top:10px}
+  .c-note{margin-top:10px;max-width:none}
+}
+
+.foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  font-size:12px;color:var(--mute)}
+.foot a{color:var(--accent);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.fict{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="mh-top">
+    <div>
+      <div class="kicker">LightSpeed Holdings &middot; 10 Clients &middot; Advisory</div>
+      <h1>Client Records</h1>
+    </div>
+    <a class="brandmark" href="../lite.html" title="LightSpeed Holdings">
+    <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LightSpeed Holdings">
+      <path d="M5 11 L18 24 L5 37" fill="none" stroke="#2E8C96" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18.5 11 L31.5 24 L18.5 37" fill="none" stroke="#E9A73C" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M32 11 L45 24 L32 37" fill="none" stroke="#D4703F" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="word">LightSpeed Holdings</span>
+  </a>
+  </div>
+  <div class="mh-bot">
+    <p class="lede">The whole advisory book on one page &mdash; every client, what they are worth, and where each one stands.</p>
+    <div class="metastrip">
+      <span class="pill"><i class="dot"></i> 20 clients</span>
+      <span class="pill"><b>$32.60m</b> &middot; lifetime</span>
+      <span class="pill amber"><i class="dot"></i> 3 onboarding</span>
+    </div>
+  </div>
+</header>
+
+<section class="lead">
+  <div class="grid g4">
+      <div class="tile ">
+        <span class="cap"></span>
+        <div class="label">Total lifetime value</div>
+        <div class="big">$32.60m</div>
+        <div class="sub">20 clients since 2017</div>
+      </div>
+      <div class="tile amber">
+        <span class="cap"></span>
+        <div class="label">Billed this year</div>
+        <div class="big">$9.33m</div>
+        <div class="sub">across 18 live engagements</div>
+      </div>
+      <div class="tile terra">
+        <span class="cap"></span>
+        <div class="label">Top five clients</div>
+        <div class="big">56<span class="unit">%</span></div>
+        <div class="sub">of lifetime value</div>
+      </div>
+      <div class="tile sage">
+        <span class="cap"></span>
+        <div class="label">Longest relationship</div>
+        <div class="big">9<span class="unit"> yrs</span></div>
+        <div class="sub">Ilesanmi Freight, since 2017</div>
+      </div>
+  </div>
+</section>
+
+<section>
+  <h2>The book <span class="note">every client, largest first</span></h2>
+  <div class="records">
+    <div class="scroller">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Client</th>
+          <th scope="col">Lead</th>
+          <th scope="col">Since</th>
+          <th scope="col">Status</th>
+          <th scope="col">This year</th>
+          <th scope="col">Lifetime value</th>
+          <th scope="col">Note</th>
+        </tr>
+      </thead>
+      <tbody>
+      <tr>
+        <th scope="row">
+          <div class="cwho"><img class="cmark" width="40" height="40" alt="" src="data:image/png;base64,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"><div>
+            <span class="cname">Ilesanmi Freight</span>
+            <span class="cmeta">Logistics &middot; Lagos</span>
+          </div></div>
+        </th>
+        <td class="c-lead">J. Okonkwo</td>
+        <td class="c-since num">2017</td>
+        <td><span class="tag teal">Active</span></td>
+        <td class="num c-year">$980k</td>
+        <td class="c-ltv">
+          <span class="num ltv">$4.82m</span>
+          <span class="bar" style="--w:100.0%"></span>
+        </td>
+        <td class="c-note">Port clearance programme, now in its fourth phase. Largest single engagement.</td>
+      </tr>
+      <tr>
+        <th scope="row">
+          <div class="cwho"><img class="cmark" width="40" height="40" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAYFBMVEX9+/f39fH29fH29fD19fH29PH29PD19PH19PD09PDy8u64vKHlpUaKpXzYd0OTh2c7kaA2e4VEbW8lanckangkaXcjangjaXgjaXcjaXYeaXgjaHYiaHYcZ3gfZnUXYHC91/mGAAAKQUlEQVR42pVaa5uqOAyudRsK7uzRAUYcGPz//3JzbVPGD54+cwHFvM09TQyJVuSfBPxjq7OLmGKUKwC5BH4O6N6W+yC9zLf0bKjvGZFzNMJKjJ80avZa+W+P+M1EKJ8P4N41wuDpE2VhDSqH+FZsHoZ0Lh+PqWDHGKCw6ZiEent8V+nFuimVH8S6UTCRQAz2CtjbZ94xlFeLNsADOeknlGlu3hFI+RNS8jzEQqNj7kVItLI82FVd1c+pSotZFAzEDvygMWzcqryZqygAiiMvd15l4ESjoECE5CpkfTH+4/bWoS2BUSy0oYESRUFjHmD2EIssgufUHssmmQ4OKysLDiqqkP0fx1wQ8abWVvGNzH+YJIBKDGw32TETZSsVoNP/zAsEOFc1qwAFrFNCSUASGBhZgFxnuVXB0G6yMxiRbii4IhxTbdeJFzn1glOiiCsVgMKfANcgcw7JC83I0d5JSHJ3dptqEKHhwBmF+PeZPTkdLK7uSkUCJVTl8mpyKm9ZSE4eSUKFha6YXnHMouTwB7nvB159nwU7O04680fDhQIgSmUFZQXoSGUpV3kkpJ1PwdYpI0z+ZcPJ/EMDL/0NXpBdrvoXk5BP9UMiqsNw4YVMEEpmjFw1kJWxJk8Eva9ek5rAgB8beiJ++bjepv1Jax9v14/LgAwNXtlOaDWqipK9yqp25XrISOdy24jwNo+05o2AxutlEAT9kDMkl1scQI234lwpdiiccLpckfpGhBdc27I8lgnvFnzxEobsg7uno3IIFThr0K06yyjry+35XMdpxfVYF7eQm31XhMJ6iXaWDiB4M+hS8k/i9ocrymJUkgwwG328GDdFSCVyKAsd2G5DboJAziUNA2rxMhL5re58RcLzg+kT0rg9L0XTFrGaGA6hiTIWvuiet7+PGwmnAjzmZS4vfC3TQgidc0rzHsuQoUaX3Hl/R/q357huj9Uj4NVjqfeGUOy/lEVQrKiR3dkCZBL620a0jN66KljBu5uUCgmMQk0+jcEFWef7Rt8Rw0vE2x7yStW3IuTscrYmFUr+4ZBsxfn7k+5f6c9Cc9uIpYeizvfFIdAGJc5qFlGUUFKIc/XchyvRdwC6bdLIg1yNflAF/H9SHpwtamYlK4qSwUrkySygi8h/Xed2ERhC4FqZOL4yz+tk1pozHGomCD4Lam5HBeyq0Hn53nZa39/f9OeOFPe6tg3jE4FUPbwGKLGEEwucbiKg7fHz599mff5st492bcSXWiv8AihKroWTCQgltI1HgD8/+xFgZwsQhFwifqmLvYjkb0YL2le20N8An68AUB331XhoSmPgqiI3Ec4YYKt5C+DxYEtTTRvljgt6DNf4v/N1SD71t6eGm/c4kNiHu9nH4ZTtxGNJKEQrYtULiIEV9ft3AOxzo7Fw9gDu7MIIQ/igGEfrTRHNKycHAriyFkCPQGz0wYXAzqlYosJbAOTl4oIso1o2Fj9IcgbgGEISmskF6HcZ3/CDXeLebDLyBWIb7DTNoIQoSLCdvsUB28NEgWN8frASXK2vVUWyTAYU5tCGKDSj5t4HwMiHXKAS+mznOCbJAI4FVsHMFrS+D2A5Y95vpgQoADWQkhL6MEzbrMlx+RsA1vI2D6Ev+2eZBM9ApEwpsUVy5XsAlOQmjuWiZR/wctBzj2JwnFgsz7wE+HxtRZwoWjMSM9WSj+6zBiJXROyf7cIgNd5ofd5sEa+zRYsS8IpzSTTNWn0bwFyy/P7TLPLBkm7wFlcpJTG1KYBQ52I+YWWHpwLLxbnlACNSS/9nmwvARukM/zkjMh1AbTZpZZetcFKA1eqg74OIPr/X8dasaVsktpdwlyEWAOagVvZZAB6UzOQDP3/+a9bnz3q7Nuu2E8CsBXdJCVRIA8XVkO3swyic79mNhYU3ALZF4vVEyZ8r1ab1FFzZmjiYjugInA2wNHnFwfQLwHRMCWQIubbQuqIDl5iponjIaeCxvAUwl9py4lChRnR+cQCxaPooSnsHYJqrjjHYaRfEPCEc2kBiRg+tF98CuC+NEYF2Ujo58IdD2wmj3SgF7tscqA6oUN0H4iDWfiK4jhd3urTuXe1Q9o4V3SUWTWikN9dpMUfL7tgsSrgUgOVtgKWpKvwKGqfrYZZTzvw3SjYAMtL+2LoJ9WirAUPqlvcB9jsp4GuyqgWa5pwk/SyVniQ5UjN582N5bUW3FwBfX3fygoEl1DVt5KbbIkdxLSwef2FF9zvlgmujAWgBoDSSLPFTSB3fikVOA664Lg2pX52GpDEbU+3886ddxEEbrilUzCUVJFeVSvs9uDOJvt4hwpXrU+TikHC+0b13Kvr2zRYXOUj/dsrZ9RaRjnTftTblzI9nfe6qllMspnHs4nCTiBLpyh2dr2ma8PcLL770xIwKRgENvpB2Dalzqu0wxceH133eOO2spbmyPGS3k9zOczmRz62PEbnSq/ANTNOylC9Un66z9lXqH02/81yjqFMAtMMFOIfcnPPpsENda1CEdZ4mIsVnZKE/TbMwgT8T/kyUKT+oJvUqhtLe9y091xbh+mIdCWBEmU+0X2ZiYkS+m+kCPVjox+Tb1gdHE0/oaks6UTvtsu/jYmf8yfbPeIse+8k+d5SP7d884Nc5uRwaKh4hYMOLaDEHk+6Y+SFWCGCd8BEuVaS50llXuRzJA7TDGD8U4J7XNrJEjA9dquMZt38dhH5q5kmFZKhhKTqPk4xHTcfxOY+/AZgdbDs+b5cg5e5xHGdDoXAcfujgQq77HIaPXZqmhkAgX3fyvv05fmD86fUDtuku1ZmTAEjnvfFBix/UOR0+xudzkZ6vsIBX1GW+Yev3NPh+rhOE8aHzg660pTRlg43eeoK4XMfSWl64sYznECafo22oma64nFw3m8pRsMkYwL12bo6P3CvC6heJD0HIQxdT005pRE0AZ/O5+mY+5I2eOuQIgot6+9R3p2Z/1plhtkZ1PdnE0hAJfMRvprFdM7tU/nBA0Z/ceGLIfmZoA2bHAw8VOz5C2eTy2POsXW6z3NzjeKXPuZ7CKKWc4WAbdVrN52QJoGJZ0QWUeJwgVsTYsEcPnkErxljDHOcbHZb+niCDyrBrB7Ux+eF3ESq4Tqk7AgpAnf3B4WPGBrjJdJdaHmSf7VwtQfHW4xytGf2LcIX9VitC9mgH0GSCTgZ2PEez/TsT1nGImpzIR/WTwY+c3SDcH5UsVlCvAvwmrMyujc6uCM4+6adA2cd4F20s+kAK7Zy+q3YppyD3lQioxgXVFEoQgtRGap25BzPnSgnqDDbWQWYT8cuhMaXfOgT/fQgy0+iUV+dTKdnkUUJgezhtA6gRrLzE4jOhMJyzfuOiepXOyGL9nkQTKXV2yJvp3MC8ToL4exV2pmqGyskObaWfXg3MfQumTDzqGNhEULqO4rGg59oX1q0jcqiBwfEjtGOCF1PGswF4KZ6P3macRnjhkaV0cG05dZlix8F/YSPqGD/G2KZufgTMbGMdW6pgzzVQg/8uR0zwPwINfGWqcU4xAAAAAElFTkSuQmCC"><div>
+            <span class="cname">Dosan Semiconductor</span>
+            <span class="cmeta">Industrial &middot; Seoul</span>
+          </div></div>
+        </th>
+        <td class="c-lead">S. Nakamura</td>
+        <td class="c-since num">2018</td>
+        <td><span class="tag teal">Active</span></td>
+        <td class="num c-year">$760k</td>
+        <td class="c-ltv">
+          <span class="num ltv">$4.41m</span>
+          <span class="bar" style="--w:91.5%"></span>
+        </td>
+        <td class="c-note">Yield analytics across three fabs. Renewal cleared to 2029.</td>
+      </tr>
+      <tr>
+        <th scope="row">
+          <div class="cwho"><img class="cmark" width="40" height="40" alt="" src="data:image/png;base64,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"><div>
+            <span class="cname">Ipê Energia</span>
+            <span class="cmeta">Energy &middot; São Paulo</span>
+          </div></div>
+        </th>
+        <td class="c-lead">A. Marchetti</td>
+        <td class="c-since num">2019</td>
+        <td><span class="tag teal">Active</span></td>
+        <td class="num c-year">$1.12m</td>
+        <td class="c-ltv">
+          <span class="num ltv">$3.18m</span>
+          <span class="bar" style="--w:66.0%"></span>
+        </td>
+        <td class="c-note">Grid modelling. Fastest-growing account two years running.</td>
+      </tr>
+      <tr>
+        <th scope="row">
+          <div class="cwho"><img class="cmark" width="40" height="40" alt="" src="data:image/png;base64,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"><div>
+            <span class="cname">Najd Logistics</span>
+            <span class="cmeta">Logistics &middot; Riyadh</span>
+          </div></div>
+        </th>
+        <td class="c-lead">F. Haddad</td>
+        <td class="c-since num">2018</td>
+        <td><span class="tag teal">Active</span></td>
+        <td class="num c-year">$410k</td>
+        <td class="c-ltv">
+          <span class="num ltv">$2.96m</span>
+          <span class="bar" style="--w:61.4%"></span>
+        </td>
+        <td class="c-note">Depot network. Steady, low intensity, entirely renewals.</td>
+      </tr>
+      <tr>
+        <th scope="row">
+          <div class="cwho"><img class="cmark" width="40" height="40" alt="" src="data:image/png;base64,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"><div>
+            <span class="cname">Chandrika Textiles</span>
+            <span class="cmeta">Manufacturing &middot; Mumbai</span>
+          </div></div>
+        </th>
+        <td class="c-lead">M. Chandran</td>
+        <td class="c-since num">2019</td>
+        <td><span class="tag teal">Active</span></td>
+        <td class="num c-year">$690k</td>
+        <td class="c-ltv">
+          <span class="num ltv">$2.74m</span>
+          <span class="bar" style="--w:56.8%"></span>
+        </td>
+        <td class="c-note">Supply chain rebuild. Scope widened after the monsoon review.</td>
+      </tr>
+      <tr>
+        <th scope="row">
+          <div class="cwho"><img class="cmark" width="40" height="40" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAYFBMVEX8/f37+vn59/X49/X49/T49/P39/T49vL19fPc18PGp1aLpnqJpnzppTropTvopTropDm5o1iAonrXd0HVdT/VcjtUhoM1jZk1jJg1gYsxipYnZ3EmYGokYGohYGsiXmoVLfUlAAAEIUlEQVR42u2ZaXOjMAyGTdIgjnCEyyRx4P//y5VlY8xR6m7hQ3ejmRDSyeixXh12Cfs42Ngb8Aa8AW/AbwNAEABAAAcBADzGGL48Hw4A+MC8IAzjOAwDj4G/NwBODJ0XZAjxTrAvAHD10rO2AqOAPQHoPx7cX4kQuxIcIzjH4/JVDPFpxwgCFs78S5VYsBdACjQxUslRJPaXATiH4CTRKV61804SLRQazEkjJwC22PW6BIR7AVZTcN0VEK8D2JERxP8E4NAc/LIICjOA7HH0kwhwex/N+0wiD2xzB/iBL7f3wTyTAx3E0NUhs827gCMgONH2PloQGt9qS9a7Wgj2t/DMcQYXQIDeG/6wjPOCfBbNU7xe4tkoxi1Nc8vSKPxYSQpbGf7oveW8lS+8ti0y2gLd99Je8iIRaZJnqWUZMlbSzpb+ccnt3B68Eb0QGACGIPC2SHL0SZbLC97LgJYEtvSvXHI+8X/vevKuTPT9LUF/w+LROSGyJYHN9UdZuNJHXgbCnVY/IkTXRUmqJCKlZDz0BrPumwFY8eDKt45Dvz8t55rwTDLyidrnpBEFlEdsA4At9Wht/1opfu9fcxPdLSFp0DGtnSAo2yyEKYBdH3wqvwI8LQCG0hOgSdIk0UvPaP1JlqfzLLDp7ttQBc0VeghyPA2jF2miciwlQozKRB59HoF/Cvijna2eFNIZEC8hTBxSI11EqWmITKb5fPkM4GmAzsIIwBLVnoUwNwTIdaZVIxALPAeAFogPACP9NMuUW+q4PNN9vQX4UBJxrb7JtZRImBz0ptlIIj0wZKJVnW5IhGWKbWDUGQE6ycp/T3e9SnJCiVZlpMTaSjINCj7Wj2mIoUz73lSqKlMJUJnOZTYItl2mgZKet9Yw1Vl+TVrBFFGCJuedqdmtRlOdxocisupodVQMtZlkmZnc26NCdcI4jEaN7lZ5CmoCESXjVpAZ/7MaWh/XfDqrzbhWE5WsM11G7Wsa7qtxrTc0zheEtsBFG+tENa4/tVBfbjiSEDRyjySBVJ7xY1OVVfPqug5Fwgt+LPNxw9ETKY/g6y1TNoMXFtNNv7nVNbqsGrV+SavwD4tN3/PA6djiL44tNXqvECGv8p3e6smxBYCxCzie7PAw500OXvXoW98QgNnfOgN84+jo20dHCagqcmyHgAD75Hj5yeG3HpY9rl8B9jpd14M05RDK/gCjz/GAQyRaut8bUNoFehSgOlaiqvq9AA/Ketpjqlxhp39j8TgT1eUygOh02euZnZkVFqZ0U8jxoaDUqJyNIjeF3CQyIZTfDsD1wew8CyVmYN9HyxDVoz4l+od9Hy0TQQ+Msqrd/bs/3j+zMCprsjIKV58a/OwHCrmp41EgivAQwBjAYT+xyP0d4KgfiTafDL1/R3sD3oA34D8G/AFZLRq/YbCx7AAAAABJRU5ErkJggg=="><div>
+            <span class="cname">Selangor Health</span>
+            <span class="cmeta">Healthcare &middot; Kuala Lumpur</span>
+          </div></div>
+        </th>
+        <td class="c-lead">N. Reyes</td>
+        <td class="c-since num">2021</td>
+        <td><span class="tag teal">Active</span></td>
+        <td class="num c-year">$880k</td>
+        <td class="c-ltv">
+          <span class="num ltv">$2.18m</span>
+          <span class="bar" style="--w:45.2%"></span>
+        </td>
+        <td class="c-note">Clinic network integration. Board sponsor changed in June.</td>
+      </tr>
+      <tr>
+        <th scope="row">
+          <div class="cwho"><img class="cmark" width="40" height="40" alt="" src="data:image/png;base64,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"><div>
+            <span class="cname">Zócalo Retail</span>
+            <span class="cmeta">Retail &middot; Mexico City</span>
+          </div></div>
+        </th>
+        <td class="c-lead">A. Marchetti</td>
+        <td class="c-since num">2020</td>
+        <td><span class="tag teal">Active</span></td>
+        <td class="num c-year">$520k</td>
+        <td class="c-ltv">
+          <span class="num ltv">$1.94m</span>
+          <span class="bar" style="--w:40.2%"></span>
+        </td>
+        <td class="c-note">Store programme across 22 sites. Second phase pending sign-off.</td>
+      </tr>
+      <tr>
+        <th scope="row">
+          <div class="cwho"><img class="cmark" width="40" height="40" alt="" src="data:image/png;base64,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"><div>
+            <span class="cname">Aurora Grid</span>
+            <span class="cmeta">Utilities &middot; Helsinki</span>
+          </div></div>
+        </th>
+        <td class="c-lead">P. Lindqvist</td>
+        <td class="c-since num">2019</td>
+        <td><span class="tag teal">Active</span></td>
+        <td class="num c-year">$300k</td>
+        <td class="c-ltv">
+          <span class="num ltv">$1.83m</span>
+          <span class="bar" style="--w:38.0%"></span>
+        </td>
+        <td class="c-note">Demand forecasting. A quiet year by agreement.</td>
+      </tr>
+      <tr>
+        <th scope="row">
+          <div class="cwho"><img class="cmark" width="40" height="40" alt="" src="data:image/png;base64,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"><div>
+            <span class="cname">Mekong Marine</span>
+            <span class="cmeta">Shipping &middot; Ho Chi Minh City</span>
+          </div></div>
+        </th>
+        <td class="c-lead">N. Reyes</td>
+        <td class="c-since num">2022</td>
+        <td><span class="tag teal">Active</span></td>
+        <td class="num c-year">$740k</td>
+        <td class="c-ltv">
+          <span class="num ltv">$1.46m</span>
+          <span class="bar" style="--w:30.3%"></span>
+        </td>
+        <td class="c-note">Fleet scheduling. Expanded twice since onboarding.</td>
+      </tr>
+      <tr>
+        <th scope="row">
+          <div class="cwho"><img class="cmark" width="40" height="40" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAYFBMVEX//fn4/vz8+vn59/P19/f39fH29fL29fH29fD19fH28+/09O/v7ePj4trPy7LjtGLpqD7ppzzppTaUqX+KqHyEpHfekmfVckLUcUHUcEDUcD/Ubj2vdlQnZXAfX2sSVmNV9c4VAAAB1klEQVR42u3YW5KDIBAF0FYRCQi+JqNjyrj/XQ4LEOkL5R/32/SBJihK3cOhAhSgAAUoQAEK8ASg9bOAFrV+EtCVdZV+DvD114/FBELrf0CBwPrbBgqE1V/3HRQIrY8KBPVn32GB0PGjAiXUhwRC+4MKlDB+SKC0+nyBEvoDCZQ2fr5AyfWZAqX1hy9Q8viZAuXU5wiU3B+mQDnj5wiUWT8qUE5/OAJljj8q0F39bWVlW/e/oHANKGE/YJxQACD18IumlwqYga7gKGAGUkjZSSj+ciG5gNR9UrRkz2AYEzKwW6QrN08zmGm+PndfAUrqcR4nKP4H+vJvRF1gCjAQeHGg633WjxO2ANPYC2Af6GpA12AI3CsCgOgHML1AAL/OAsz1jSJ8u1ZtA6VV4POgNRaKaUGgMcf3YOd7mOaFAYaW88vOuZABZ2Bq+wViaxTwU3izp3C+g/XvAHcevPrH6QgHXn6ZT2aOPrTEdwcvU7s3My7cobujoyJ2VNrh15hGNrGHsb/EmMTTNXc3B3dxDGjM8sPIcrPEkRb5ZY7Xv13iGGA5gE0GeD3yHVKpAKdHkQ7FABvfZTYD6KRx0RiZ8yLe1tG0eZ8STDTl63sBClCAAhSAAfwDLn1eDchvbo8AAAAASUVORK5CYII="><div>
+            <span class="cname">Atlas Phosphates</span>
+            <span class="cmeta">Resources &middot; Casablanca</span>
+          </div></div>
+        </th>
+        <td class="c-lead">F. Haddad</td>
+        <td class="c-since num">2020</td>
+        <td><span class="tag terra">Review</span></td>
+        <td class="num c-year">$210k</td>
+        <td class="c-ltv">
+          <span class="num ltv">$1.39m</span>
+          <span class="bar" style="--w:28.8%"></span>
+        </td>
+        <td class="c-note">Under review. Sponsor left; new contact not yet confirmed.</td>
+      </tr>
+      <tr>
+        <th scope="row">
+          <div class="cwho"><img class="cmark" width="40" height="40" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAYFBMVEX//fr4/fz7+PT2+Pb59e/29fP29fH29fD19fH29O/z9PD07eDx3L7rv3/pqD/ppzzppTnD2dizrYjoojLdjlbVc0LUcEDSajaRhG85kpsxjZcwjZcujJYtjJYoiZMghZC3sQ5MAAACs0lEQVR42u2Y2ZaqMBBFMwiSCYiIrADC//9lVwaHvrYEFe9T8sLSh70rp5IYRPmXB0qCJEiCJEiCJEiCJEiCJPjvguKrgoIz8j1BwTlBRPAvCTjPEBLaaMK/ICh4QRDXxsyG74qtBT4afTDzPE4abR0R57mLZpqnvp/N3/y3BewazTT0wzgZQTYUhGg0RHMG+jj285OA3hL4NemiGfpxdHxD2EY72QUP0fTzNLriLX8y/ElALwpC8IdrNDBgEvOTLfCi4Bq8WzVjKH6Y5vPhef2rBcVj8Lb48zybg0YL/HUCzncPwXu60RyhgmUfCeCc9Cv+V/DTPBgtEKJCKZHt3xcUnJA/6GejNUJYSFU2ErP3ZwAn5a+2Dratk6MjR68btcSPCTgpDhBGKP5Kp4HeVGVdsoWAYgJYf2YOqybQD/f0sooEFBEUGfD7a+4XurrQK+AvBxQRcOT4gW6TIUCvLnTLjwS0LOBIA99tVqBjRCCY+kaHZ1MKyt6/tjACExhc7RjtHuhVvYK/JOBET/0EJxkOTa3v6fCxlFmUvyiAhKB6l4zF3ZcOM1GS4px9dLPb2asCkuVdUx28BrjAGAuRfXJ1ZERMBgsVai89vLFwiu0ZcTx+djeFhAyVVWN3U2n76ysP8Lbr2niHYwItm+pSuI+lkB7enU6nyBaO92DHZV1VvnDJaBYKB3gLo1vHX2wyUT7yPbuxAQ7Fn9pOreMvNRnLplaE/cu2+FOnaL7/VEBVKTLVBraHuyd8oWjGPnzD2VNRCtl2ntkGsh3tUYk1WywiYFRK2Z3uwEA+Kui3yDBdi4/0oPPs9kJmsAkwpjljW7wEZuzo4gAw1OzIGXNjm7dMO4GjO3IAnHvyPs+3e40FgQT22+B4RPsMvxrHy79o6b+KJEiCJEiCJEiCJEiCJLgJfgD5IAV3y29LmAAAAABJRU5ErkJggg=="><div>
+            <span class="cname">Batanes Air</span>
+            <span class="cmeta">Aviation &middot; Manila</span>
+          </div></div>
+        </th>
+        <td class="c-lead">N. Reyes</td>
+        <td class="c-since num">2022</td>
+        <td><span class="tag teal">Active</span></td>
+        <td class="num c-year">$560k</td>
+        <td class="c-ltv">
+          <span class="num ltv">$1.22m</span>
+          <span class="bar" style="--w:25.3%"></span>
+        </td>
+        <td class="c-note">Maintenance scheduling. Strong renewal signal.</td>
+      </tr>
+      <tr>
+        <th scope="row">
+          <div class="cwho"><img class="cmark" width="40" height="40" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAYFBMVEX8+ff59/T49fL29PH29PD29O/19PH19PD19O/09PD18+/08+725s3r8O7L1MHoqkfop0CdtJGLp32KpnyJpnvmoTOJpXuJpXqJpHuIpXqIpXmIpHqEoXVcmo83j5wvipit1R2KAAAIjElEQVR42qUai2KbOMyAriJ2SBdgcCTs9v9/eZIfWLJhW++0rk0C6P12TNcBACICQ/gdXqF6r1/zu05fwIAmYKKn46doOjg+wC78j/ABjOQgjR5Jlz4IjwfM/KfrQHOAjADQFDwKPrv6KUh8Y3U/nslK7BqsxQfN4v8BjASg1ucJVYTLT0rjZTgIYOQYk2p/zz2WioNkaHHZJLunP4czHHeWpPx7/pVxKeyo/MD4DyDdnglIMtn7QNDPD53QkCoKBAQmPIUcLGcEimezrAahQFwRTEILVLZSpfjARizhpyKQbF2KEvFrlWEhjRQvGtRoTooH4VwB8b70vi/EROkx5ri7cByl+MhSwXOGvld6zxxkNwWFsZIJ8uO9kLP2acWpkgCEq2LBKZw4V0nAHkikAJgISAx9dARt4gOVlWFx4c5CIJOsxDeTKvtTduP1yongNHySR+NBwJ4oPkX4wXPUla2cAUCHHaq0aK4DWEZOQttDnadEhELhE6cEvL566yyB89BLvpTt/WXLP9b1oDKjsoHMENYz2zYRDEHrnCi1h/Kca/lqurOVqfeIO+lF0Rb035nH84DHYzDGOe2RzIgxw0PeZ6xK+/GFIhBjngnsr/2A8Xk3jdN5wTXN4znme177wzhZEVJVMNH+yueYwDhFGCei9RyYv+Pp3prhSVjHcZz4H93FBJSbYnZTKBOeJzDPy7ot87Is87Ts88ME5vlmi+Yx7dNEV+ZlZlgmQUBFmtEeHTTHBOjRZdtWwk9/tolVEAMSemge+zbR1ZUZmCe6N0oAZaQkFala7SWYFhJgW7eZ8S+bZ9Emwz13Qs/kt2VdZ5JjHqMNkqr7qPboRZIABBVNKxFYPZce0xZ4pMf81e3NV1g6EoH0NCUCDL2ockZyniLkIMBASN4b/czz6844nLnv8/Z+s/o2Lx5DICAiluKOVSrqgUj5thlGem4loOfX2RPapv3pg6ljBRGBoCJPYF3e49BaXbyCPY3IIqKfap9sBA/em0gf2+q59B4WZPLqIyaW9c3EbZFOEWSgAcpWNlh5ZtY8f8wm2dtjIdqsGC/CwthZl9pLc9rDRAB0o9Y3w0RK98gXb4yV5CArDE1zf5GCVjYyE/G+tq2vcWhslWmFBHAU4yTCcx8XJcEcfNG70BY8bHsTVaY1qURRdHYpwKy8EM0c0IdQIAKk6ab1MbAED2Lp1tebBWit7gqSWU2qAEWV97ZkE69JDgpYIoDu+Zo4h2zrO8QBKUoGQVFfRFfBKUxYyDZBSayM1TsTxStx6iXzMnkbs6+O+5NDUJfQhFcQ6JWB+tYxBdaBx8LuuiQCMUNxKtkYfwuiMU41VHd2KFuqEM5MYZlW7yXrQhltnjciMG9zprBQziP8ncOL+QNNXfHTja5tH/u+jIvPmmQBSttEYGJtsZaIwkzo/34YcDnd5C4lzWhSbVZ1gA7N/fne9zfVEwaywuiGkYiNocrQtYVLUZ9LsO/wpBhGNyjFlEGF8f54/h3L4kqEnk+i8j5qKdXrxpWdGIiaiQY1ypwQvTSUeoyj2u5hfI3TToXsPcYPho7Qu6L1Fc4EKl1HDRblmUh0vnchGCgESFNv0kqABp0FkX/ySiHR6A4bqCgpRhsXwbcCoXYFsMcIAgWO3OOZaoyTMwdKmralGGAFDW3vZ2MEPdwVUyZCScBWAynIqRGJADnUa3Rtr0YKqxLc0SYGpRvdcqMubarX7xOBIRGoZrncPKJufgFBWwLK/p8zbJagLl0+AiBmHL2rwCqJXwwYTOCVVSRvkrso7HU9sGoGgyNX1YM2q2gZxy2qqJzJ6qYu5yJQVbkabBluFBHd4Lvd0XW3G38g2/JiZM57DaPGIeGtzrYVNBy+1KfXV6zDYn6zsuiD0EuU7GaaoYbb7eN2u51cMOYWlwfS50XBkeHub2weP/75Avx4NFatKI5sZE6Get87/vwiqO5dRLQ5HS2h+/Hzny/Bzx+tLafqYoQCsbGx7dcJUF2wYqsQe/hCgmT6/6YiKJZOUUUAJ7sc92UjhxkupzRFAEFsOcJLZ9rhC9CQm0oCsi8K+cmW6x53axt3/yNwDQWaHL9FEkapIlAzlv1wn9//CD7dh29MbV+sN9PmVy8j0zsy9PfPbwT+l3rx7TO/pDff737I1xtcQaDYzsWlOhG4f5d4LoEJOJCnBnK3bnSaEBsVr6I/IUAq6no8W9eLKRMr8bi/vn/+EbjGFluow5w+kquF89F6NaE/+esSQjfT2vIQQiAzAn+elKNM1nbNh0mN3QkM5qPtbI/XBxveTev199FS/MWz1H4JPDn1ect7drRgoJ5txSoOQjs3XkDegJQt1UHF6ASLZahYnioPAiWl/e6rAKhlpm6TTLEnlecy4S3NapfAdazuEg4zisYLyj111mvXisWchkcLYhNY7D2VBFGwXq6MsyB5s6jBGKx0mpfdh5FBr8B1JvGvyddpxO17GnNp9+x6Wqj2vd+qnp5USaN3aPTJxgn+MsohN/d4dbaX2snDTUuUUAW2xoDFWZvY54tFSFbRSaqos5bo6sVyDIrRpTpZExL8Bj+U3T1AsfM/k1b1ptU24+LUUg7zqE+S66NBPWWqo2M4t2HGmrblarIpGTMiP+h9A54e9pZsFkvLah/ljVzm2CLz1X5eOBxUR1KiJhjQIkrdXvh52hXUR6TVOZk8TxaEqmGhzge1/qplTVpDlzEo2gtReCo81VJCJ/yceAyccVdVT12sqyMlNbXrU3uDp1KKPq8KYtE/obqvPqnHeGCdpbLFlHgRCCevz74KcDS/5ZYEy28Y4BURPC/EmgCW6VCnbSxbnjJIhOecSGx0Bioern1R5lO8+r4F6lQhW6ESK56WE5FwOrwOdlRf3KjS1K++fIK//lKKFNHo3CkaSJDzUOk+II815NYX9PYM8F9WjTVGhmXbPwAAAABJRU5ErkJggg=="><div>
+            <span class="cname">Kanzu Agritech</span>
+            <span class="cmeta">Agriculture &middot; Nairobi</span>
+          </div></div>
+        </th>
+        <td class="c-lead">J. Okonkwo</td>
+        <td class="c-since num">2021</td>
+        <td><span class="tag teal">Active</span></td>
+        <td class="num c-year">$340k</td>
+        <td class="c-ltv">
+          <span class="num ltv">$1.08m</span>
+          <span class="bar" style="--w:22.4%"></span>
+        </td>
+        <td class="c-note">Yield reporting for 4,000 smallholders. Predictable, well run.</td>
+      </tr>
+      <tr>
+        <th scope="row">
+          <div class="cwho"><img class="cmark" width="40" height="40" alt="" src="data:image/png;base64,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"><div>
+            <span class="cname">Wisła Rail</span>
+            <span class="cmeta">Transport &middot; Warsaw</span>
+          </div></div>
+        </th>
+        <td class="c-lead">P. Lindqvist</td>
+        <td class="c-since num">2023</td>
+        <td><span class="tag teal">Active</span></td>
+        <td class="num c-year">$430k</td>
+        <td class="c-ltv">
+          <span class="num ltv">$870k</span>
+          <span class="bar" style="--w:18.0%"></span>
+        </td>
+        <td class="c-note">Timetable modelling. First European rail client, reference account.</td>
+      </tr>
+      <tr>
+        <th scope="row">
+          <div class="cwho"><img class="cmark" width="40" height="40" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAYFBMVEX6/v37+vj59/X49/X49/T49/P39/P49vP39vP39PDl3s/VvX/wt0zvtUyetpCbtY+Yt5LtsVXlm1mXsorUkl7ehlLehVHdhVHfhFDehFHehFDehE/dhFDegk/cglLdfUdRCbptAAADYklEQVR42u2Ya3OjIBSGQY1cjGgMmNYu5f//yz1gjOQGFu3Mzo58qZHO+3AuHDii4pcH2gE7YAfsgB2wA3bADoBRUhjl+3k7TQ/pgANGGAbovFbP7CzCyQCCGYfBqGU8yRcY03Eek0QAxfwMoxGcZ7ikD/IHzkVj5zmmqS6iWJxFY1UEx74M2MSFZTfwD7gs0gHcAhq7UsFmAsVMWMvsVNiAaJpmAlbZOCFxU6J2+WJ8fxZ0TZpaE5qJ0FwJ8LJprvpNxICoBZOTRhucl6x/mhs1or9gJ2fCI+DD45tsbamgGfP0YL2zTRB6UWTl2lpEMRVjwjgnEcLGuIM8BCWj64sdFATeWM22bc8cIX5uXXRtWhXlFtUUdi0TbQsGSCmrqgIPta142HqryjVhsG4pP7TWdW2M1lLyEmFGNzoPGNSFDsSHy3d3PHbfl0Hrjw4MYNsACOKVMf1lgFHDsH8vf4ypOCIbAAjo90b1oNrr7ljXx067H8r0QCBrAaRAldFqcEOfLOCkx19KmwoVZC0A9N3yrb6q3VBXAhhRoZUApz9c9ZyHbj5yRsQJYQBD3ExiME4j4DS/6Q1HrFhzJis9A64eAh/NAK2CJ3IM4Dno5qE7H8WdhMIbwHPQa4BzEkkGeAYA4DQBTr7fIiagYAT6r8Eb9QSo/bdffeq9yKaQ8pRuMfajbE0IJhIKe8jLUe0DtJ+pQR+9B5AccvQzDviETM1JCgBxXx8y/jjpH/3dAYRQHqGFSepl6UOeRhIVLY3xe0A4yv8zgPwEsEmQ32VRapBdrV4CCFfswE7OSaeX7GTdkTy5VCyqRYml4jHKQz8D+mFpjIPnQc6k76NhPg98rJYsTzxw2MOB8/JEsx5iqSfanQmvAc6A1CPzfjPPeepnqYrdW8L3IoLvnPQcY3BQ+NYSBTDp3eymi5d3s5NsFcCmqpquvs9XR5ji666OLgzqZoO632YwEbs4LugPgCCv9+u7/sDerWVcf0GHwxCDBschxnLkChHIm4rF9Re1UBjxzphB9Wrs0eBhMKbjCJNtmkDoogh0gba9VNYA+9RxsqB/WvzVkeQI86qSSnedVtArc4xyUmz5WROsQIiNn+iga162+p99NyWM5BikEc7h8Zc+zBI39k/LO2AH7IAdsAP+PcBfmY76SZKlArYAAAAASUVORK5CYII="><div>
+            <span class="cname">Verano Coffee</span>
+            <span class="cmeta">FMCG &middot; Bogotá</span>
+          </div></div>
+        </th>
+        <td class="c-lead">A. Marchetti</td>
+        <td class="c-since num">2024</td>
+        <td><span class="tag teal">Active</span></td>
+        <td class="num c-year">$480k</td>
+        <td class="c-ltv">
+          <span class="num ltv">$610k</span>
+          <span class="bar" style="--w:12.7%"></span>
+        </td>
+        <td class="c-note">Traceability platform. Growing faster than forecast.</td>
+      </tr>
+      <tr>
+        <th scope="row">
+          <div class="cwho"><img class="cmark" width="40" height="40" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAYFBMVEX//vr//Pf7+PT3+Pj39fH29fL29fH29fD19fH19PD08/Dz8+/y8+/u7+ry3Le909OTta/pqD7ppzzppjjPpVBvkYc2d4ExjZclgYwiYW0hYGwfbXkfX2sdXWoYWmYRVWJqw+JGAAACfklEQVR42u3Ya7OqIBQGYCAtENhgjRdM8f//y7NQS8t2ienMOXN4v6Q249MyrqLjzkEBCEAAAhCAAPwvAGUuOwIRcdkRkF0imuwF5CbPc6MR4clOQNvYxpZaYcLZLoA1VVWXZaHlCmIRUNV1UxQ3gu4BmFYpEFYQywGUAFF0RMT3ADDHYiCEB/E7wMSQWwWcx1jqjlAJpvxLgBE05A4cKY/uBMGMfwMwIvWQvOkfkeCcC9FXUZYZEAl/ClsOJEi1Q5q67irAQxACouiJpxC2HMCqMX1qB1itpgEBiMdrEDkX3gCuf93TlA8pupTP0ZivB4rPKdXewFcVzPL0kPwrgD95IExlmkw/pyyvxeTUdQ+/Clrb9kU0rbWTZjo0VmmrNhsvItew/CrI8yx3faAxGRwpIqZdShCoEIDxohtVuM9YFGGCdGtqdxtCcPTiEcI34y3jCOI1mjJxAzCfLVvmwJFS6jlcj8B8thdYAqCR+GY+eAMIEuvG2FzihO0AMHhAxdVaey3cUmNzgBOsYNyB1VIGTV9ivinA4OcLDTMOZozDpOGOojdLV2/gcEAwM2uBDl26E/iMtwKYlKrItRyjsu403gQ4xTK9XM5peh6TpunlfPk5sM2A6d1vxqbAeZ6VAN8bCBX8rYBr+LNsWsHLbAQcY/bzOjI+bTMWxYdfctpuuH6Z05rRlL+ZkzfZo4l/HEi4vAGPi7pXSfwBihG+r+ww+hBM/TeBbkuUtVVd2Vx9DmGeAEfZZHX9IfZxDbkUsJP9wfsYuwpoP913BNZVAO+hFqZZA+DMvUlbGJNh7t0PpFdWdLT+bebCRCsAyjxCw8vxAAQgAAEIQAC+A/4ArX8uuwBd/RcAAAAASUVORK5CYII="><div>
+            <span class="cname">Sembilan Ports</span>
+            <span class="cmeta">Infrastructure &middot; Jakarta</span>
+          </div></div>
+        </th>
+        <td class="c-lead">S. Nakamura</td>
+        <td class="c-since num">2024</td>
+        <td><span class="tag teal">Active</span></td>
+        <td class="num c-year">$400k</td>
+        <td class="c-ltv">
+          <span class="num ltv">$540k</span>
+          <span class="bar" style="--w:11.2%"></span>
+        </td>
+        <td class="c-note">Pilot converted to a full engagement in March.</td>
+      </tr>
+      <tr>
+        <th scope="row">
+          <div class="cwho"><img class="cmark" width="40" height="40" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAYFBMVEX//vr6+vr4+PX39fL29fL29fH29fD19fH29O/z8+/v7ufp2ru7y8DWsmaNqoO/qFqKqH2KqHyGqIDupznppz3ppzzppzu+p1nYoj5lj4AmZG4hYGsfX2sfX2oZW2kRVWJvJrMTAAAEWElEQVR42u2Z3WKzIAyGAa0C/qwqtUWs3v9dLlDnT4uKGzszB3X7vu19TAIhYejyz4ZOwAk4ASfANyCKKI2i/wJQSkMCFsIX/wCgF4wJ5WCUYHyhngE0xGGSZMJYliShM8INQPElyeqqHqyqs4Rg6g0QRTjJqtq8/e1mHnWVJW4EB0AU4qSutfZkgKgT7LKg9gHRhWTVUt4gbpWTD8gh/qB/+zQhnAhoXz+x6rsS9gCU8PpmB9xELXgY/RWwEqAXwcEFtOuAqG+rAAcX0G4GaiH+4sImgLIIJRUYpEHYARlm7LcASjHmPL1/fT0edVXZUi3qDKFtxDqAEczTvCi1FcUdGBZE9ZA5B0R8GBBTkC+K4not9KeGfN0+11P16HslObqwgwCo/qlWN/Iv0wioeG85uLdN2z/zALNDABoQrV8srSzvYukEADrVqrYHJ9ghD0D/+q6vEcVjQRCVBEDbNn2TrhCQffWnRV7YTIdpRqgfTWtMdWsEG4CB/rWw27Wc+SCqwjjwInDC3ABRwPNVAPzHSBDVY5A3UZLIEcDQugMmSqO+aLqJoHprkCyAgOVbgKK8Gxfg/ef6AJDYCQD1bVMfDIIkquq+0Ad7cgsBHY3Q4ALUiO5N3x4jdGgN/eRZmNdf6gOgdALQXUBRPu7vr/9Kgi9ALrv2Q98ZsB+iXH6+/hHAXpKvZftsrYDcMUR8B9BYHYBq4baKwDY32kqAdDWKHEvFdhLyFQca51IBxcLiwni6lU2rlFKf+pK4lmvothYE+DIfICZCzbPve51nNdd3L9c6SJpg3tl85FdZpmluvgVA38hcB0p1xhfjD+i7Hzi6ZTEtxRh11XYyRbqLKYqmgUYllSDfa1e67tmBP6uH8lpXYZoiYylnKQSg0we7/rcUHhKaFTiGWZrLBkzmKSLsaF9E4Hc4Z/AItGKjFRHhDCHNazQvQAjBz3ACD3q4s6MsDggJKPwqUMpeNfpgj2GjKwg/VE7CYsYY/AyhG83jdncdDy0hi5HslT7YMX7pS0D9zP/UwyAOWTfLpuHDkw0xj7CnqwSITK90OdD7eHZ2hQkNPV2GBEa6Mx8ymCbEnRHEGcBQDi60ukaMddkMWPU24QAgnbq4IUIRyWqYQUI/1zmQ5uGceULZoeMIvTOnHQK8XDBtKNXvDwESZtQk0d8BcTAHBPE0QutJkPr2IKCvCXcYBTeCdCwH8xBNdwCbLrivIszH80UBIAqpGD0QdHXg//UyHVL8c6NAfAB6Nety/8GDfALonew7B5TICSAJG+5JzOWaj1U028g/W1lvZLglgVvOxMM+mKVgHDWAkEH8Mz+l4jJr6HS9jk0xIjzhxEc1XTgwTUs0IphEHs4D2GXLiXIcu3dv4pHbicxkr96GjZAwX3fXDL3rGwJDzA8AVqjuu95Md17Ey9UyOCB7aD/frVu5nPiVB6nVOIn95ADaVKu5RMhtFUHvaTN6/qHuBJyAE3ACBsA3naBAjFAqxpYAAAAASUVORK5CYII="><div>
+            <span class="cname">Kauri Dairy</span>
+            <span class="cmeta">Agriculture &middot; Auckland</span>
+          </div></div>
+        </th>
+        <td class="c-lead">M. Chandran</td>
+        <td class="c-since num">2023</td>
+        <td><span class="tag slate">Dormant</span></td>
+        <td class="num c-year">&mdash;</td>
+        <td class="c-ltv">
+          <span class="num ltv">$470k</span>
+          <span class="bar" style="--w:9.8%"></span>
+        </td>
+        <td class="c-note">Dormant since the sale. Contact retained.</td>
+      </tr>
+      <tr>
+        <th scope="row">
+          <div class="cwho"><img class="cmark" width="40" height="40" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAYFBMVEX6/Pv3+PX29fX39fH29fH29fD09fT29O/18u7o5dzsq0LrqDziuYe3uJvnp0Hqpzzppzzopzzrpznfo0DinDnVc0LXcD7UcEDUcD/XbTu/ekw4jpUvjJYujJYujJUmiZU13upgAAAEUElEQVR42u2ZbZOqIBTHD2sKFHgTdEvU/P7f8h7Qygc0bOrNvTI7szPF/n/nCTiwcPjygB2wA3bADtgBO+B/BFAcXwTQmACQA/0SgB4g4TgSiOk3AJT8iFTnuU7FD6GfB1DCRK5OOFQuWDghFBATlqrj2Y2jEiyKPwygIPJeHwm5APpZACVcn+765+ykeWiQAgEMHXgCzid0gX3WAxAqfQJSFRyj9wDnbwM+5gGNI0bXckBZFNH3AYwkFIhF2CpSsyqijABLCHsXwIAbI5hDeNaBkxfG8NWCglX9oizLQnCLiJhQJ5eG9KTsXoHyXLgJfM0HWNt8irK4FHdElOBehJuRwr0Iw9LL2wlmbWtaBNCI6LK4Xq8PBOZB4G6aCn6XvxYXnFCUmixnegkQRyCc/hBBCOOc4a+79d33RblStLAYoIf+EBET/BlY/ySwzQAzAFjEtfeit37wHQLMoguwuAS4KQdGPhBT6517hidbPQBAS0sPwspfx+aXuFYAtgGIlNKus/J3pIaIqfxvaTABUnKyAcBAtm1byYSI69iJycDoXAUkssLp0p9nWNCv69oh0IlykXApbfRl3d7sdD8BfFszR/2mqeubRQiDSl75K0ZHovU3N7tpua+UwHf8Vi3+RXNHcFP45C9loaW8dfJ28q32HdTgDVDV9MMFqjKYh8ssOoXE4DS9PI7KGyTwRqh9/JUVaG+IKIcIGx1ZjeTRAwTQoCS7GI0R1ovycnlGx1T1Izi9q5UMrSKKdd0OEU2H6OvpUv528s1QvsV1E4UCcGGiE81IoWkbRKD1uLKqZvSl43MARgPLlGCXDgQLZOSEDYKxuTX16Atr/k0mgH09CSxTJrTGjXPiRGeoqXyf4mQ8i7xNN8xPmgQPX3sucrsFTGxt2ql87da76+xzQeZNN3hOmvyYZWd7DUjFJNk2UJPooPlco/w5s239z0sAfXZYJ4WBktOITKMjeWrl+3ZmvlvASo+YoRdayElOhyurkvr4kPd3lLB20bBeKO2cmCHsJ5VJs6c8Nkyert6zF4mBTRjZs9JmFie3umWqzn+GxuiAHLhVMGp0swy9MPV43TVtbbRSWAyDhvjIIWgdxJAIrUYINK56pgJrp66m8l2/F3iixcCPQyc6L6q2P4ewNCfynfkRDT70GdhGNJ0gTJdtXM4T+VSlIllovWCpM506YREZIlD+NJVXKZrPNja/DHv/YQ1axB/MNub2PJTvime5gV9p39EJPXMCx0je1v5C9ENuONNMICKbmZ+s3slX72geJ8bjlKer5r++xtpM5GoB4cx/deN/dU9my068in7gRZxSvxNu6QbcxgNu+l4nnPkhT2shTwnxzImg6G95q3Dl1F+T7dLNdUD0Nz2GxLiLuy02u9c++/ijIDrhegcVVDzvvJsy966pUx5u/saXXzyK7EV807vsxrdrjBOJ2OGbr++Uxof9/wc7YAfsgB3w7wH+AuaLF8Y3HEhyAAAAAElFTkSuQmCC"><div>
+            <span class="cname">Padma Garments</span>
+            <span class="cmeta">Manufacturing &middot; Dhaka</span>
+          </div></div>
+        </th>
+        <td class="c-lead">M. Chandran</td>
+        <td class="c-since num">2022</td>
+        <td><span class="tag slate">Dormant</span></td>
+        <td class="num c-year">&mdash;</td>
+        <td class="c-ltv">
+          <span class="num ltv">$390k</span>
+          <span class="bar" style="--w:8.1%"></span>
+        </td>
+        <td class="c-note">Completed and closed cleanly. Open door.</td>
+      </tr>
+      <tr>
+        <th scope="row">
+          <div class="cwho"><img class="cmark" width="40" height="40" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAYFBMVEX//vn++vf7+PX49/P39fH29fL29fH29fD19fH19PDz9PDz8+/x8u7l6+XU39e70cmmw7SPrYqKqH2FpXtxo5o3kZkwjZYujJcujJYujJUtjJYqipQihpEmbXcfX2sSVmPBhG/0AAAEj0lEQVR42u2Z6XbjKgyAETipKZudgJsat33/t7wSOLtnLszYP+ac6PR0iYI+tLst228s7AV4AV6AF+AfBLTttoBWiHZLgGJdx9R2AMltjBbkZoBW+BhDu2s3AmCApmGY6oLEqgI0jKfTCYP0vhHAT8PpNEx+mxwo5sg+EWqCxMrvb0I8Zfm0XK4PAJ8dSEFaH6DAne0TwRUHqRAghQ7xCojBCLkqQF0DNAcJ1JqAd7Dxxj4RbCGh0ANx50ByQazoQZoRp9M9obAZWFGGTYiPgBh00Wpgf+ZAuQusZEjrJwfKXWCVPXbrgispJFbdA5W98P+AdicXIpRi1OxWAdyM0TuhedGuAMA5nRbZk4zBFAzVIkDYFLBcpblOmzVCdN7FS1Uk1ynTpUYubuUiDxazPJYtnaJZBNvOosU0D1NRigv3gQQ7PGy0OBQ+BLPClWwDPpZezOP9V1mZUmWRSDB+mtAyyWmavEH7V/UfAaTaA8vClVScO/85JRm94xztntUgf8P4FUBqwYTtPElnGCjVArcOX+ic5dDqPYOz2nK6QhWAzJtu+P7J8uUt4xoRwOiDt1ox3oWz+jukK8hygORo/gtPnuXn2xsm9BxzrYC5cKtOV1iuKrb4FGH91/X4GaEZCMyrFIxZ//OsX37kZovDxz8cTybwlhrzyo3z30t6v9jZvwX8nIN8vuVX8D5cY0eqi74egMnDknFYOdd43eDIpawOyaFaQAoqo6phKePPEcPSyXqeUlYLoLJQquFc7HXDzEPY8faa7fReoF4pLDpElAMkdFT4CuDNWGsMB9EkEzk8qTEM2+HLqLYG3yepbTqQFX3ANQjnQ/iMA2bCgCATmGASam3BqZHDKY4heKcJUd4HGCQN3IVpirjJxjhNg7ew32G0tTEYMLYTYH0k/UfSh06DVhWdDHgezc4DehjG6bPTbI82hGiUFjhb4/RxUQ9xCk5UdDKn6+XjMwRHNA4cAOAcP+GYelAnRE0np/N4eowxjskImfAOk4qFP0zjkD3LanpvwKeY91JAepymW00BZaBNk2+JQY+0EJL5MaspVYgYagF0484ZLbV154ANs1/07QdmPqmN6wLlqxIwpsoA8SYbDpBzcl37aC5iYZH6TWAbOD/FGgDmgMw3LWUUzUieEHGYJSbzXGY1byUWta8ASO6wdRoBGJ0O55mVsMN96cM0SyDzSU16HOLU9dYt/rbwqz54E9x2/TFL7wwiQKM52sH4EwhururOgkBEW7GTsZW64/EwC37nFFcNrWRayk2L6sOtvqOI1TxVWDx/uJVjbwXslEZRGBz3qEZE+aiQ4I7355MJDJQgD/bG9U9qQhRPUxzXx/lQlkug+g6lP1xfudHXAyh7eTZc4vHAm9V9eqkWgOatglzo5jEjKSnO5D4AzBgiKgEpqY3Mcl9TyfyBltCs3mOT9JU56LG59pf3Z8Rhjg59yeavemhsX7Ey95puf8fEsYBTrSdAT53G5V1bkRe6og+a9uky5AVXBkVzNL+gb/76b9dogx5TKDOb/YtFVhl//R/tBXgBXoAXYC3Af41wRXZM7Og0AAAAAElFTkSuQmCC"><div>
+            <span class="cname">Nilewater Utilities</span>
+            <span class="cmeta">Utilities &middot; Cairo</span>
+          </div></div>
+        </th>
+        <td class="c-lead">F. Haddad</td>
+        <td class="c-since num">2025</td>
+        <td><span class="tag amber">Onboarding</span></td>
+        <td class="num c-year">$210k</td>
+        <td class="c-ltv">
+          <span class="num ltv">$210k</span>
+          <span class="bar" style="--w:4.4%"></span>
+        </td>
+        <td class="c-note">Onboarding. First workshop delivered.</td>
+      </tr>
+      <tr>
+        <th scope="row">
+          <div class="cwho"><img class="cmark" width="40" height="40" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAYFBMVEX7/Pn49/P39fH29fL29fH29fD19fH19PD18+7z8+/u7+rg3NX0qznpqD/ppzzppzvMrn7hmknXckDXcD7UcEDUcD+XhFuwakMtaHIhYGshX2sfYGwfX2wfX2sZXWsSWGeuo/KtAAAClUlEQVR42u2YC4+iMBSFL6KWlwICtUXb/v9/ub3Kyywtdx4km01PMsmMJP085z5oBo47CwIgAAIgAAIgAAIgAP5vwHlvwOG8L+DAqIRvARjkItrTQQrcVJDuBkgh10pkEdsLwEAYaTjNAh3AFgaMVNLkJAIZwMaqng+p0AgQKaWTgHx+Fo8GKmtAWQKpzkA+/5ZD8votl6q3APuTA/stQAJVUx/joUXRAFoQvwZIIG9uTWUtYIUfSg0EQp2BGlDXdp0NiUViMKDUQxOGAagBIaGO3y2qJgvbwwC0gPD7dxhShi066aE3QwJ6QKisWhh41Tn6uYN3QKi2uYtXiy4IW8MA5IAQcBsD6gcfvZK5v87whYCsgeF8+dT9PAzpjwBzQF3XCI0Byd4IobWUlGGALwTUcDxfSq15XdTCaIl/bgzDBoDFydRBTWsN9FIbURfltSi4MEpuDgOQA3oZkMoIXhRXVHHl0mBO3mEAakBdc+9VryW/vo+3Kouaawu1w8C+BzjFp3qugG1RbdO5LoQ5IcEzDEAO6G4LoD/PR4Rd3t6lB8SAXi3qAHjr7HUQ158t6gL4hgGII9ZKP0CkjvsweAMaNcyYE+BZem7AKao/WlT5ALj01l/QQAmoHZaQG+BeeuC+QC8CuusNB+46OwGLgMYt6gc4hgEoAfH3+V6AaxjAFVA7V7iVzxGw2ETv8+v5ErB+A3ABqun82QASpl067tP5krF+AwBnQO2g5v6YZV82dt8Vl3HTmadcPFwbBlgtcD7VFytslJ6ljLHvs/JS4vEfT6xWhgHWA7rN4uJv8Ut5WftcchLgyLJZSbamPM/WxWhFjjYFjs+JXXRifp1Z4ngQ/tsSAAEQAAEQAAEQAAEQAP8s4A/QRefQZhdD4AAAAABJRU5ErkJggg=="><div>
+            <span class="cname">Andes Copper</span>
+            <span class="cmeta">Resources &middot; Santiago</span>
+          </div></div>
+        </th>
+        <td class="c-lead">A. Marchetti</td>
+        <td class="c-since num">2025</td>
+        <td><span class="tag amber">Onboarding</span></td>
+        <td class="num c-year">$180k</td>
+        <td class="c-ltv">
+          <span class="num ltv">$180k</span>
+          <span class="bar" style="--w:3.7%"></span>
+        </td>
+        <td class="c-note">Onboarding. Scoping runs to November.</td>
+      </tr>
+      <tr>
+        <th scope="row">
+          <div class="cwho"><img class="cmark" width="40" height="40" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAYFBMVEX7/v35/Pv6+ff4+Pb59/X49/X49/T49/P39/P49vL49fH39vP28+/y7OXs3M7QwaSctpGbtY/lonrhkGHfh1TehVGVqYjjhE7ehFHehFDehE/chFHdgk3dgErdfUY5c3jkx+wsAAADPUlEQVR42u2YjbKrKgyFA7R1I4Io4lZr6fu/5QnW/uwWbG3tzJ25rgfIZxJWCMLuy4IVsAJWwApYASvgPwJI+FVfATBy1RcACZPqqi8AUlCu609yhn0DkLuqGWQPZvsNQOmqdpDtKsn4woCEZaa37UhwCtKFAUOF2jPgYLK5KTwBcCLbrr2ocvncFJ4AElo6ewVgDoqkCwL+FGgsUsqSxQBYoKZrbgHzi/QEUP5NANX0ivCFAN7E9/HxqJY3ACHEzwcZMHOw7SPhYgYhKACdRsDMBG5TEJTiIJSEivcAvgOPCaDGLggq86KuizybIsQBnMmqC8U/HaSt2GS6LrQuap1u3gDwDVYomMBQI5b+QF7rAqXrHMRsQEpkbu48cAb0RjJamnwIPyAmUoBYfGVcH4yP6hSo3u2LC0DSn3kATqU5VLH4OJBwhFjzAeDmlgkDdqbf/57DF9iDeQBOVG/bCYBU7vd3f+qxB0gaPakwMURjjM7KLN8fj8da67HRcS/AxIzoIwn0JoPsOAh9NqjWGXsdgC1GizW9CRvN+wDq40gYyxT1AoRbMCSgQrPOO1mBHOMfi7MZdLZ5GeCnnMVC0Dw47NBnoM6Ai9kKGe4CxHqMlyORtguPInrN4JkXJgDlNugG3L4oZ8e7HhSa7maWCHcgtEMggRJSAfk1BURoXas5TfaAxn8pLR/a7BcXvhOgxx7k/qTWdT7HB37bGq5GQh7abPvTfppCMVSIEpVrnSuazHEy43hAsUYMAgDcHhOML3FW7NERKd6YIj4pYqPCdxcNRSMABjht991w/wux2YiZF8447Kwz5n7oDQAqywqbM6x57+1F47i2h8cenwAHD65e2eYh+ipAK7TWtmFA1TX27wo288rkNCvdIQbw+0bnsEXb5O3VkVOqSuvCJWLSuqpUsOMf7KZ8hxNHPaxeCMCyZ36hIzz5bPlNOYFHJ+MUh5QBoS8++2HqF0Jge/dWxkfO638VpnZTCN8HByNnvBBgMr4N76Ymo/xjwHBvBtVULxngGcDfOud/FPdyZoES4WpRmpjUAhkggWQRcZIs8QjknEW04ws9Y5OI1r+OK2AFrIAVsAJWwApYAf9HwD9rfDr1j+NB+AAAAABJRU5ErkJggg=="><div>
+            <span class="cname">Kura Wines</span>
+            <span class="cmeta">FMCG &middot; Tbilisi</span>
+          </div></div>
+        </th>
+        <td class="c-lead">P. Lindqvist</td>
+        <td class="c-since num">2025</td>
+        <td><span class="tag amber">Onboarding</span></td>
+        <td class="num c-year">$120k</td>
+        <td class="c-ltv">
+          <span class="num ltv">$120k</span>
+          <span class="bar" style="--w:2.5%"></span>
+        </td>
+        <td class="c-note">Onboarding. Smallest engagement, strategic fit.</td>
+      </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<div class="foot">
+  <span>Read next &middot;
+    <a href="../04 Revenue/Sales-Performance.html">Sales Performance</a> &middot;
+    <a href="../02 Portfolio/Investment-Holdings.html">Investment Holdings</a> &middot;
+    <a href="../03 Briefings/Daily-Brief.html">Daily Brief</a></span>
+  <span class="fict">Fictitious &middot; test fixture</span>
+</div>
+
+</div>
+</body>
+</html>

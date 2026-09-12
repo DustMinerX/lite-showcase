@@ -219,7 +219,7 @@ h2{font-family:var(--display);font-weight:500;font-size:6.4vmin;letter-spacing:-
    ARE the minutes, with the money at stake hung underneath, is a drawing of
    the meeting — and it draws itself when the slide arrives. */
 .track{margin-top:3.8vmin;width:100%}
-.trail{display:flex;height:9vmin;border-radius:1.2vmin;overflow:hidden;background:var(--line)}
+.trail{display:flex;height:10vmin;border-radius:1.2vmin;overflow:hidden;background:var(--line)}
 .seg{width:0;transition:width 1.5s cubic-bezier(.22,1,.36,1);
   display:flex;align-items:center;padding-left:1.6vmin;overflow:hidden;
   font-family:var(--mono);font-size:1.7vmin;letter-spacing:.05em;color:rgba(255,255,255,.94);
@@ -227,6 +227,12 @@ h2{font-family:var(--display);font-weight:500;font-size:6.4vmin;letter-spacing:-
 .slide.on .seg{width:var(--w)}
 .tkey{display:flex;justify-content:space-between;margin-top:1.1vmin;
   font-family:var(--mono);font-size:1.35vmin;color:var(--mute);letter-spacing:.08em}
+/* The segment widths are the minutes, so the short items cannot hold their own
+   names. The bar carries the minutes; the names sit in order underneath. */
+.agkey{display:flex;flex-wrap:wrap;gap:1vmin 3.2vmin;margin-top:1.8vmin;
+  font-family:var(--mono);font-size:1.5vmin;letter-spacing:.06em;color:var(--mute)}
+.agkey i{width:1.1vmin;height:1.1vmin;border-radius:999px;display:inline-block;
+  margin-right:.9vmin;transform:translateY(-.1vmin)}
 .decisions{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4vmin;margin-top:4.2vmin}
 .dec{border-top:2px solid var(--ink);padding-top:1.6vmin;
   opacity:0;transform:translateY(1.4vmin);
@@ -415,6 +421,7 @@ h2{font-family:var(--display);font-weight:500;font-size:6.4vmin;letter-spacing:-
   <div class="track rv">
     <div class="trail" id="trail"></div>
     <div class="tkey"><span>09:00</span><span>NINETY MINUTES</span><span>10:30</span></div>
+    <div class="agkey" id="agkey"></div>
     <div class="decisions" id="decisions"></div>
   </div>
 </section>
@@ -668,8 +675,11 @@ AG.forEach(function(a,i){
   d.style.setProperty('--w',(a[1]/TOTAL*100)+'%');
   d.style.background=a[2];
   d.style.transitionDelay=(0.25+i*0.20)+'s';
-  d.textContent=a[1]+' MIN  '+a[0].toUpperCase();
+  d.textContent=a[1]+' MIN';
   $('#trail').appendChild(d);
+  var k=document.createElement('span');
+  k.innerHTML='<i style="background:'+a[2]+'"></i>'+a[1]+' MIN &middot; '+a[0].toUpperCase();
+  $('#agkey').appendChild(k);
 });
 
 /* The three things that actually need a vote, with what rides on each. A

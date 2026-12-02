@@ -13,6 +13,13 @@ and a reader — and any page can go full screen on any display.
 
 Start at [`lite.html`](lite.html), the map of content.
 
+**Get the app.** lite.computer is on the App Store:
+https://apps.apple.com/app/id6829410903. The download is free and includes a
+14-day trial of the full app. After that, one in-app purchase of US$49 unlocks
+the Mac, iPhone and iPad apps together. No subscription. The iPhone and iPad
+apps show the same Showspace through iCloud Drive. These sample pages are free
+and open in any browser without the app.
+
 **The prompts.** The prompt behind each kind of page is on the lite.computer
 Help Desk: [Sample prompts for the eight use cases](https://lite.computer/help/sample-prompts.html).
 
